@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 매일 아침 알림·우리 교회 승인 알림 (안드로이드 13 이상은 사용자에게 허용을 묻는다) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 재부팅 뒤 아침 알림·승인 확인을 다시 예약 -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="레마"
+        android:theme="@style/Theme.Rema">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".RemaWidget"
+            android:exported="false"
+            android:label="레마 · 이번 주 말씀">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/rema_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".Reminder"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 우리 교회 승인을 기다리는 동안 하루 한 번 확인 -->
+        <receiver
+            android:name=".ChurchCheck"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 말씀 카드 공유 이미지를 다른 앱(카톡 등)에 잠깐 읽게 해 준다 -->
+        <provider
+            android:name=".CardImageProvider"
+            android:authorities="app.rema.android.cardimage"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

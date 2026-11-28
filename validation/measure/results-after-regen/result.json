@@ -1,0 +1,328 @@
+{
+  "measuredAt" : "2026-11-12T06:19:11.680208+09:00[Asia/Seoul]",
+  "bibleVersion" : "RHV(개역한글), 출처 m.holybible.or.kr",
+  "llmModel" : "gpt-5.5",
+  "llmEffort" : "medium",
+  "sermons" : [ {
+    "id" : "2806445f",
+    "source" : "유튜브 · [예시교회] 왜, 한 길인가? - 홍길동 목사",
+    "cardModel" : "gpt-5.5-2026-04-23",
+    "references" : [ {
+      "raw" : "요한복음 14:6",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "마태복음 1:22-23",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "사도행전 4:12",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "요한일서 5:11-12",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "히브리서 9:12",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "디모데전서 1:15",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "여호수아 24:15",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "마태복음 7:13-14",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "로마서 8:28",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    } ],
+    "quoteVerses" : 1,
+    "quoteEquals" : "RHV",
+    "keyVerseIn" : "RHV",
+    "reviewNotesFromVerifier" : 0,
+    "uncertainPointsTotal" : 5,
+    "transcriptAvailable" : false,
+    "verses" : [ {
+      "label" : "요한복음 14:6",
+      "official" : "예수께서 가라사대 내가 곧 길이요 진리요 생명이니 나로 말미암지 않고는 아버지께로 올 자가 없느니라"
+    }, {
+      "label" : "마태복음 1:22",
+      "official" : "이 모든 일의 된 것은 주께서 선지자로 하신 말씀을 이루려 하심이니 가라사대"
+    }, {
+      "label" : "마태복음 1:23",
+      "official" : "보라 처녀가 잉태하여 아들을 낳을 것이요 그 이름은 임마누엘이라 하리라 하셨으니 이를 번역한즉 하나님이 우리와 함께 계시다 함이라"
+    }, {
+      "label" : "사도행전 4:12",
+      "official" : "다른이로서는 구원을 얻을 수 없나니 천하 인간에 구원을 얻을만한 다른 이름을 우리에게 주신 일이 없음이니라 하였더라"
+    }, {
+      "label" : "요한일서 5:11",
+      "official" : "또 증거는 이것이니 하나님이 우리에게 영생을 주신 것과 이 생명이 그의 아들 안에 있는 그것이니라"
+    }, {
+      "label" : "요한일서 5:12",
+      "official" : "아들이 있는 자에게는 생명이 있고 하나님의 아들이 없는 자에게는 생명이 없느니라"
+    }, {
+      "label" : "히브리서 9:12",
+      "official" : "염소와 송아지의 피로 아니하고 오직 자기 피로 영원한 속죄를 이루사 단번에 성소에 들어 가셨느니라"
+    }, {
+      "label" : "디모데전서 1:15",
+      "official" : "미쁘다 모든 사람이 받을만한 이 말이여 그리스도 예수께서 죄인을 구원하시려고 세상에 임하셨다 하였도다 죄인 중에 내가 괴수니라"
+    }, {
+      "label" : "여호수아 24:15",
+      "official" : "만일 여호와를 섬기는 것이 너희에게 좋지 않게 보이거든 너희 열조가 강 저편에서 섬기던 신이든지 혹 너희의 거하는 땅 아모리 사람의 신이든지 너희 섬길 자를 오늘날 택하라 오직 나와 내 집은 여호와를 섬기겠노라"
+    }, {
+      "label" : "마태복음 7:13",
+      "official" : "좁은 문으로 들어가라 멸망으로 인도하는 문은 크고 그 길이 넓어 그리로 들어가는 자가 많고"
+    }, {
+      "label" : "마태복음 7:14",
+      "official" : "생명으로 인도하는 문은 좁고 길이 협착하여 찾는 이가 적음이니라"
+    }, {
+      "label" : "로마서 8:28",
+      "official" : "우리가 알거니와 하나님을 사랑하는 자 곧 그 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라"
+    } ]
+  }, {
+    "id" : "71e4cf47",
+    "source" : "유튜브 · [예시교회] 생수의 강 - 홍길동 목사",
+    "cardModel" : "gpt-5.5-2026-04-23",
+    "references" : [ {
+      "raw" : "요한복음 7:37-39",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "출애굽기 17장",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "요한복음 4:13-14",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "요한복음 4:28-29",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "에베소서 3:16",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "이사야 61:3",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "고린도전서 12:3",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "요한복음 7:33-34",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "사사기 15:18-19",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "에베소서 4:26",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    } ],
+    "quoteVerses" : 3,
+    "quoteEquals" : "RHV",
+    "keyVerseIn" : "RHV",
+    "reviewNotesFromVerifier" : 0,
+    "uncertainPointsTotal" : 10,
+    "transcriptAvailable" : false,
+    "verses" : [ {
+      "label" : "요한복음 7:37",
+      "official" : "명절 끝날 곧 큰날에 예수께서 서서 외쳐 가라사대 누구든지 목마르거든 내게로 와서 마시라"
+    }, {
+      "label" : "요한복음 7:38",
+      "official" : "나를 믿는 자는 성경에 이름과 같이 그 배에서 생수의 강이 흘러나리라 하시니"
+    }, {
+      "label" : "요한복음 7:39",
+      "official" : "이는 그를 믿는 자의 받을 성령을 가리켜 말씀하신 것이라 （예수께서 아직 영광을 받지 못하신 고로 성령이 아직 저희에게 계시지 아니하시더라）"
+    }, {
+      "label" : "요한복음 4:13",
+      "official" : "예수께서 대답하여 가라사대 이 물을 먹는 자마다 다시 목마르려니와"
+    }, {
+      "label" : "요한복음 4:14",
+      "official" : "내가 주는 물을 먹는 자는 영원히 목마르지 아니하리니 나의 주는 물은 그 속에서 영생하도록 솟아나는 샘물이 되리라"
+    }, {
+      "label" : "요한복음 4:28",
+      "official" : "여자가 물동이를 버려두고 동네에 들어가서 사람들에게 이르되"
+    }, {
+      "label" : "요한복음 4:29",
+      "official" : "나의 행한 모든 일을 내게 말한 사람을 와 보라 이는 그리스도가 아니냐 하니"
+    }, {
+      "label" : "에베소서 3:16",
+      "official" : "그 영광의 풍성을 따라 그의 성령으로 말미암아 너희 속 사람을 능력으로 강건하게 하옵시며"
+    }, {
+      "label" : "이사야 61:3",
+      "official" : "무릇 시온에서 슬퍼하는 자에게 화관을 주어 그 재를 대신하며 희락의 기름으로 그 슬픔을 대신하며 찬송의 옷으로 그 근심을 대신하시고 그들로 의의 나무 곧 여호와의 심으신바 그 영광을 나타낼 자라 일컬음을 얻게 하려 하심이니라"
+    }, {
+      "label" : "고린도전서 12:3",
+      "official" : "그러므로 내가 너희에게 알게 하노니 하나님의 영으로 말하는 자는 누구든지 예수를 저주할 자라 하지 않고 또 성령으로 아니하고는 누구든지 예수를 주시라 할 수 없느니라"
+    }, {
+      "label" : "요한복음 7:33",
+      "official" : "예수께서 이르시되 내가 너희와 함께 조금 더 있다가 나를 보내신 이에게로 돌아가겠노라"
+    }, {
+      "label" : "요한복음 7:34",
+      "official" : "너희가 나를 찾아도 만나지 못할 터이요 나 있는 곳에 오지도 못하리라 하신대"
+    }, {
+      "label" : "사사기 15:18",
+      "official" : "삼손이 심히 목마르므로 여호와께 부르짖어 가로되 주께서 종의 손으로 이 큰 구원을 베푸셨사오나 내가 이제 목말라 죽어서 할례 받지못한 자의 손에 빠지겠나이다"
+    }, {
+      "label" : "사사기 15:19",
+      "official" : "하나님이 레히에 한 우묵한 곳을 터치시니 물이 거기서 솟아나오는지라 삼손이 그것을 마시고 정신이 회복되어 소생하니 그러므로 그 샘 이름은 엔학고레라 이 샘이 레히에 오늘까지 있더라"
+    }, {
+      "label" : "에베소서 4:26",
+      "official" : "분을 내어도 죄를 짓지 말며 해가 지도록 분을 품지 말고"
+    } ]
+  }, {
+    "id" : "aeff5dae",
+    "source" : "유튜브 · [예시교회] 출애굽기 21. 일용할 양식 - 홍길동 목사",
+    "cardModel" : "gpt-5.5-2026-04-23",
+    "references" : [ {
+      "raw" : "출애굽기 16:1-16",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "민수기 33:3",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "민수기 11:5-6",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "민수기 21:5",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "디모데전서 6:8",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "요한복음 6장",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "마태복음 6:33",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    }, {
+      "raw" : "마태복음 6:11",
+      "parsed" : true,
+      "found" : true,
+      "standardLabel" : true
+    } ],
+    "quoteVerses" : 16,
+    "quoteEquals" : "RHV",
+    "keyVerseIn" : "RHV",
+    "reviewNotesFromVerifier" : 0,
+    "uncertainPointsTotal" : 5,
+    "transcriptAvailable" : false,
+    "verses" : [ {
+      "label" : "출애굽기 16:1",
+      "official" : "이스라엘 자손의 온 회중이 엘림에서 떠나 엘림과 시내산 사이 신 광야에 이르니 애굽에서 나온 후 제 이월 십오일이라"
+    }, {
+      "label" : "출애굽기 16:2",
+      "official" : "이스라엘 온 회중이 그 광야에서 모세와 아론을 원망하여"
+    }, {
+      "label" : "출애굽기 16:3",
+      "official" : "그들에게 이르되 우리가 애굽 땅에서 고기 가마 곁에 앉았던 때와 떡을 배불리 먹던 때에 여호와의 손에 죽었더면 좋았을 것을 너희가 이 광야로 우리를 인도하여 내어 이 온 회중으로 주려 죽게 하는도다"
+    }, {
+      "label" : "출애굽기 16:4",
+      "official" : "때에 여호와께서 모세에게 이르시되 보라 내가 너희를 위하여 하늘에서 양식을 비 같이 내리리니 백성이 나가서 일용할 것을 날마다 거둘 것이라 이같이 하여 그들이 나의 율법을 준행하나 아니하나 내가 시험하리라"
+    }, {
+      "label" : "출애굽기 16:5",
+      "official" : "제 육일에는 그들이 그 거둔 것을 예비할찌니 날마다 거두던 것의 갑절이 되리라"
+    }, {
+      "label" : "출애굽기 16:6",
+      "official" : "모세와 아론이 온 이스라엘 자손에게 이르되 저녁이 되면 너희가 여호와께서 너희를 애굽 땅에서 인도하여 내셨음을 알 것이요"
+    }, {
+      "label" : "출애굽기 16:7",
+      "official" : "아침에는 너희가 여호와의 영광을 보리니 이는 여호와께서 너희가 자기를 향하여 원망함을 들으셨음이라 우리가 누구관대 너희가 우리를 대하여 원망하느냐"
+    }, {
+      "label" : "출애굽기 16:8",
+      "official" : "모세가 또 가로되 여호와께서 저녁에는 너희에게 고기를 주어 먹이시고 아침에는 떡으로 배불리시리니 이는 여호와께서 자기를 향하여 너희의 원망하는 그 말을 들으셨음이니라 우리가 누구냐 너희의 원망은 우리를 향하여 함이 아니요 여호와를 향하여 함이로다"
+    }, {
+      "label" : "출애굽기 16:9",
+      "official" : "모세가 또 아론에게 이르되 이스라엘 자손의 온 회중에게 명하기를 여호와께 가까이 나아오라 여호와께서 너희의 원망함을 들으셨느니라 하라"
+    }, {
+      "label" : "출애굽기 16:10",
+      "official" : "아론이 이스라엘 자손의 온 회중에게 말하매 그들이 광야를 바라보니 여호와의 영광이 구름 속에 나타나더라"
+    }, {
+      "label" : "출애굽기 16:11",
+      "official" : "여호와께서 모세에게 일러 가라사대"
+    }, {
+      "label" : "출애굽기 16:12",
+      "official" : "내가 이스라엘 자손의 원망함을 들었노라 그들에게 고하여 이르기를 너희가 해 질 때에는 고기를 먹고 아침에는 떡으로 배부르리니 나는 여호와 너희의 하나님인줄 알리라 하라 하시니라"
+    }, {
+      "label" : "출애굽기 16:13",
+      "official" : "저녁에는 메추라기가 와서 진에 덮이고 아침에는 이슬이 진 사면에 있더니"
+    }, {
+      "label" : "출애굽기 16:14",
+      "official" : "그 이슬이 마른 후에 광야 지면에 작고 둥글며 서리 같이 세미한 것이 있는지라"
+    }, {
+      "label" : "출애굽기 16:15",
+      "official" : "이스라엘 자손이 보고 그것이 무엇인지 알지 못하여 서로 이르되 이것이 무엇이냐 하니 모세가 그들에게 이르되 이는 여호와께서 너희에게 주어 먹게 하신 양식이라"
+    }, {
+      "label" : "출애굽기 16:16",
+      "official" : "여호와께서 이같이 명하시기를 너희 각 사람의 식량대로 이것을 거둘지니 곧 너희 인수대로 매명에 한 오멜씩 취하되 각 사람이 그 장막에 있는 자들을 위하여 취할지니라 하셨느니라"
+    }, {
+      "label" : "민수기 33:3",
+      "official" : "그들이 정월 십오일에 라암셋에서 발행하였으니 곧 유월절 다음 날이라 이스라엘 자손이 애굽 모든 사람의 목전에서 큰 권능으로 나왔으니"
+    }, {
+      "label" : "민수기 11:5",
+      "official" : "우리가 애굽에 있을 때에는 값 없이 생선과 외와 수박과 부추와 파와 마늘들을 먹은 것이 생각나거늘"
+    }, {
+      "label" : "민수기 11:6",
+      "official" : "이제는 우리 정력이 쇠약하되 이 만나 외에는 보이는 것이 아무 것도 없도다 하니"
+    }, {
+      "label" : "민수기 21:5",
+      "official" : "백성이 하나님과 모세를 향하여 원망하되 어찌하여 우리를 애굽에서 인도하여 올려서 이 광야에서 죽게 하는고 이곳에는 식물도 없고 물도 없도다 우리 마음이 이 박한 식물을 싫어하노라 하매"
+    }, {
+      "label" : "디모데전서 6:8",
+      "official" : "우리가 먹을 것과 입을 것이 있은즉 족한 줄로 알 것이니라"
+    }, {
+      "label" : "마태복음 6:33",
+      "official" : "너희는 먼저 그의 나라와 그의 의를 구하라 그리하면 이 모든 것을 너희에게 더하시리라"
+    }, {
+      "label" : "마태복음 6:11",
+      "official" : "오늘날 우리에게 일용할 양식을 주옵시고"
+    } ]
+  } ]
+}

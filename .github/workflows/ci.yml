@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: 서버·core 테스트
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      # OpenAI 키 없이 도는 테스트만 있다
+      - run: ./gradlew test
+
+  android:
+    name: 안드로이드 디버그 빌드
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      # 서명 키가 필요 없는 debug만 빌드한다 (release는 업로드 키가 있는 개발자 Mac에서)
+      - run: ./gradlew assembleDebug
+        working-directory: android

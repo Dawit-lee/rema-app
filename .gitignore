@@ -1,0 +1,13 @@
+.gradle/
+build/
+.env
+.idea/
+output/
+web/data/
+# 업로드(서명) 키와 로컬 SDK 경로는 올리지 않는다
+*.jks
+*.keystore
+android/local.properties
+.scratch/
+# wrangler(Cloudflare Pages) 로컬 캐시
+.wrangler/

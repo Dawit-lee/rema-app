@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${sermon.card() != null} ? ${sermon.card().sermonTitle()} + ' · 레마' : '처리 중 · 레마')}"></head>
+<body>
+<!-- 처리 중에는 3초마다 새로고침해서 진행 상황을 보여준다 -->
+<meta th:if="${sermon.status().inProgress()}" http-equiv="refresh" content="3">
+<main class="page">
+    <header th:replace="~{fragments :: header}"></header>
+
+    <section class="progress" th:if="${sermon.status().inProgress()}">
+        <div class="spinner" aria-hidden="true"></div>
+        <h1 class="page-title" th:text="${sermon.status().label()}">설교를 받아쓰는 중</h1>
+        <p class="lead" th:text="${sermon.source()}">출처</p>
+        <ol class="steps">
+            <li th:each="step : ${steps}"
+                th:if="${step.name() != 'QUEUED' and step.name() != 'FAILED' and (step.name() != 'DOWNLOADING' or #strings.startsWith(sermon.source(), '유튜브'))}"
+                th:classappend="${step == sermon.status()} ? 'current' : (${step.ordinal() < sermon.status().ordinal()} ? 'done')"
+                th:text="${step.label()}">단계</li>
+        </ol>
+        <p class="hint">30분 넘는 설교는 2~3분쯤 걸려요. 이 페이지를 닫아도 처리는 계속됩니다.</p>
+    </section>
+
+    <section class="progress" th:if="${sermon.status().name() == 'FAILED'}">
+        <h1 class="page-title">카드를 만들지 못했어요</h1>
+        <p class="alert" th:text="${sermon.error()}">오류</p>
+        <a class="button" th:href="@{/new}" data-admin>다시 등록하기</a>
+    </section>
+
+    <th:block th:if="${sermon.status().name() == 'DONE'}">
+        <p class="date" th:text="${sermon.source()}">출처</p>
+        <div th:replace="~{fragments :: card(${sermon})}"></div>
+        <a class="button wide" th:href="@{/}">홈에서 이번 주 말씀 보기</a>
+        <form data-admin th:action="@{/sermons/{id}/regenerate(id=${sermon.id()})}" method="post">
+            <button class="button wide ghost" type="submit">저장된 원문으로 카드 다시 만들기</button>
+        </form>
+        <p class="hint" data-admin>받아쓰기는 다시 하지 않고 요약만 새로 만들어요.</p>
+    </th:block>
+</main>
+<script th:replace="~{fragments :: today-script}"></script>
+</body>
+</html>

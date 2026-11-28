@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 디버그 빌드 전용: 실제 위젯 RemoteViews를 앱 안에 그려 에뮬레이터에서 확인한다 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 디버그 빌드는 같은 Mac의 시험 서버(http://10.0.2.2:포트)에 붙을 수 있게 -->
+    <application android:usesCleartextTraffic="true">
+        <activity android:name=".WidgetPreviewActivity" android:exported="true" />
+    </application>
+</manifest>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('교회 관리 · 레마')}"></head>
+<body>
+<main class="page">
+    <header th:replace="~{fragments :: header}"></header>
+
+    <h1 class="page-title">교회 관리</h1>
+    <p class="lead">승인된 교회 <b th:text="${activeCount}">1</b> / 상한 <b th:text="${activeLimit}">5</b>곳.
+        확인할 것: 교회 공식 채널인지, 이단 여부, 교회의 허락(담당자 연락처).</p>
+    <p class="alert" th:if="${error}" th:text="${error}">오류</p>
+    <p class="hint" th:if="${churches.isEmpty()}">아직 신청한 교회가 없어요.</p>
+
+    <section class="word channel-card" th:each="c : ${churches}" th:id="${c.id}">
+        <h2 class="channel-name">
+            <a th:href="'https://www.youtube.com/channel/' + ${c.id}" target="_blank" rel="noopener" th:text="${c.name}">교회</a>
+            · <span th:text="${c.status.label()}">신청</span><span th:if="${c.primary}"> · 기본 교회</span>
+        </h2>
+        <p class="hint">
+            구독자 <span th:text="${c.subscribers != null} ? ${#numbers.formatInteger(c.subscribers, 0, 'COMMA')} + '명' : '모름'">5,950명</span>
+            · 신청 <span th:text="${c.requestCount}">3</span>명
+            · 첫 신청 <span th:text="${c.requestedAt != null} ? ${#strings.substring(c.requestedAt, 0, 10)} : '-'">2026-11-14</span>
+            <span th:if="${c.decidedAt != null}" th:text="'· 결정 ' + ${#strings.substring(c.decidedAt, 0, 10)}">· 결정</span>
+            <br><a th:href="@{/c/{id}(id=${c.id})}">교인 화면 보기</a><span th:if="${c.status.name() == 'APPROVED'}"> · <a th:href="@{/admin/churches/{id}/qr.svg(id=${c.id})}" th:download="'레마-QR-' + ${c.name} + '.svg'">주보용 QR 받기</a></span>
+        </p>
+        <p th:if="${c.contact != null}"><b>담당자 연락처:</b> <span th:text="${c.contact}">연락처</span></p>
+        <ul class="summary" th:unless="${c.recentTitles.isEmpty()}">
+            <li th:each="t : ${c.recentTitles}" th:text="${t}">최근 영상</li>
+        </ul>
+        <p class="alert" th:if="${c.lastError != null}" th:text="${c.lastError}">오류</p>
+        <p class="hint" th:if="${c.lastCheckedAt != null}"
+           th:text="'설교 구분 단어 ‘' + ${c.keyword} + '’ · 마지막 확인 ' + ${#strings.substring(c.lastCheckedAt, 0, 16).replace('T', ' ')}">확인</p>
+
+        <form class="register" th:action="@{/admin/churches/{id}(id=${c.id})}" method="post">
+            <fieldset>
+                <legend>설교 구분 단어</legend>
+                <input class="text-input" type="text" name="keyword" th:value="${previewId == c.id} ? ${preview.keyword()} : ${c.keyword}">
+                <th:block th:if="${previewId == c.id}">
+                    <p class="alert" th:if="${preview.count() == 0}"
+                       th:text="'이 단어로는 설교를 찾지 못했어요 (최근 영상 ' + ${preview.total()} + '편 중 0편). 승인하면 카드가 안 생겨요.'">경고</p>
+                    <p class="hint" th:unless="${preview.count() == 0}">
+                        이 단어로 잡히는 최근 설교: <b th:text="${preview.count()} + '편'">3편</b> (최근 영상 <span th:text="${preview.total()}">30</span>편 중)
+                        <br>가장 최근: <span th:text="${preview.latest()}">제목</span>
+                        <br>아직 저장 전이에요.</p>
+                </th:block>
+                <p class="hint">제목에 이 단어가 들어간 영상만 설교로 봐요. 쉼표(,)는 "또는", 띄어쓰기는 "그리고", 앞에 -를 붙인 단어는 빼요(예: 주일연합예배, 주일2부예배 -찬양). '미리보기'는 저장·카드 없이 최근 영상에서 몇 편이 잡히는지만 세요(몇 초 걸림). 단어를 저장한 뒤 '지금 확인'을 누르면 새 단어로 가장 최근 설교 한 편을 카드로 만들어요(비용 발생). 승인하면 가장 최근 설교 한 편을 바로 카드로 만들어요.</p>
+            </fieldset>
+            <fieldset>
+                <legend>메모</legend>
+                <input class="text-input" type="text" name="note" th:value="${c.adminNote}">
+            </fieldset>
+            <div class="row-buttons">
+                <button class="button small ghost" type="submit" name="action" value="preview">미리보기</button>
+                <button class="button small" type="submit" name="action" value="approve" th:unless="${c.status.name() == 'APPROVED'}">승인</button>
+                <button class="button small ghost" type="submit" name="action" value="hold" th:if="${c.status.name() == 'REQUESTED'}">보류</button>
+                <button class="button small ghost" type="submit" name="action" value="reject" th:if="${c.status.name() == 'REQUESTED' or c.status.name() == 'HELD'}">거절</button>
+                <button class="button small ghost" type="submit" name="action" value="stop" th:if="${c.status.name() == 'APPROVED'}">중지</button>
+                <button class="button small ghost" type="submit" name="action" value="keyword" th:if="${c.status.name() == 'APPROVED'}">단어 저장</button>
+                <button class="button small ghost" type="submit" name="action" value="check" th:if="${c.status.name() == 'APPROVED'}">지금 확인</button>
+            </div>
+        </form>
+
+        <ul class="history" th:unless="${c.recent.isEmpty()}">
+            <li th:each="v : ${c.recent}">
+                <a th:href="'https://www.youtube.com/watch?v=' + ${v.videoId()}" target="_blank" rel="noopener">
+                    <span class="history-title" th:text="${v.title()}">제목</span>
+                    <span class="history-meta" th:text="${v.result()}">결과</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

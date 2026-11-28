@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="rema_accent">#D99A84</color>
+    <color name="rema_paper">#1B1815</color>
+    <color name="rema_ink">#EEF0F1</color>
+    <color name="rema_ink_soft">#A9B1B5</color>
+    <color name="widget_card">#F0262B2E</color>
+    <color name="bubble">#FF3A4145</color>
+    <color name="heart_off">#8E999E</color>
+    <color name="heart_on">#F08A97</color>
+    <color name="illus_bg">#33474D</color>
+    <color name="illus_light">#5C5236</color>
+    <color name="illus_page">#E9E4DD</color>
+    <color name="illus_page_line">#8C7F72</color>
+    <color name="illus_text_line">#C9BFB4</color>
+</resources>

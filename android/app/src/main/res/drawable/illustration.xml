@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 말씀(펼친 성경)에서 새싹이 돋는 그림. 마미톡 위젯의 아기 그림 자리 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp" android:height="120dp"
+    android:viewportWidth="160" android:viewportHeight="120">
+    <!-- 부드러운 원 배경 -->
+    <path android:fillColor="@color/illus_bg" android:pathData="M80,60 m-54,0 a54,54 0,1 0,108 0 a54,54 0,1 0,-108 0" />
+    <!-- 빛 -->
+    <path android:fillColor="@color/illus_light" android:pathData="M80,38 m-20,0 a20,20 0,1 0,40 0 a20,20 0,1 0,-40 0" />
+    <!-- 왼쪽 페이지 -->
+    <path android:fillColor="@color/illus_page" android:strokeColor="@color/illus_page_line" android:strokeWidth="1.5"
+        android:pathData="M80,70 C68,63 52,62 38,66 L38,96 C52,92 68,93 80,100 Z" />
+    <!-- 오른쪽 페이지 -->
+    <path android:fillColor="@color/illus_page" android:strokeColor="@color/illus_page_line" android:strokeWidth="1.5"
+        android:pathData="M80,70 C92,63 108,62 122,66 L122,96 C108,92 92,93 80,100 Z" />
+    <!-- 글줄 -->
+    <path android:strokeColor="@color/illus_text_line" android:strokeWidth="1.5" android:strokeLineCap="round"
+        android:pathData="M46,74 L70,72 M46,81 L70,79 M46,88 L64,86 M90,72 L114,74 M90,79 L114,81 M96,86 L114,88" />
+    <!-- 새싹 줄기 -->
+    <path android:strokeColor="#6FA56E" android:strokeWidth="2.5" android:strokeLineCap="round"
+        android:pathData="M80,70 L80,46" />
+    <!-- 잎 -->
+    <path android:fillColor="#8DBF8B" android:pathData="M80,56 C70,55 64,48 66,40 C74,41 80,48 80,56 Z" />
+    <path android:fillColor="#A7D3A1" android:pathData="M80,50 C88,46 96,46 98,38 C90,35 82,40 80,50 Z" />
+</vector>

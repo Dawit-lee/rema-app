@@ -1,0 +1,632 @@
+:root {
+    --paper: #f6f1e8;
+    --surface: #fffdf8;
+    --ink: #2a2520;
+    --ink-soft: #6b6157;
+    --line: #e4dccf;
+    --accent: #7a3b2e;
+    --accent-soft: #f1e4dc;
+    --today: #fbf3d9;
+    --widget: rgba(246, 249, 250, 0.94);
+    --widget-bubble: #ffffff;
+    --widget-ink: #2a2520;
+    --widget-ink-soft: #6f6862;
+    --serif: "Noto Serif KR", "AppleMyungjo", serif;
+    --sans: "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --paper: #1b1815;
+        --surface: #24201c;
+        --ink: #efe7dc;
+        --ink-soft: #a89c8f;
+        --line: #3a342e;
+        --accent: #d99a84;
+        --accent-soft: #3a2a24;
+        --today: #332c1d;
+        --widget: rgba(38, 43, 46, 0.94);
+        --widget-bubble: #3a4145;
+        --widget-ink: #eef0f1;
+        --widget-ink-soft: #a9b1b5;
+    }
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    /* 한글은 어절(띄어쓰기) 단위로만 줄을 바꾸고("믿습니/다" 방지), 마지막 줄에 한 글자만 남지 않게 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+}
+
+.page {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 16px 16px 64px;
+}
+
+a { color: var(--accent); }
+
+/* 상단 */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0 20px;
+}
+
+.brand {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+}
+
+.brand-sub {
+    margin-left: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+}
+
+.date {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+/* 버튼 */
+.button {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font: 600 15px var(--sans);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button.small { padding: 8px 14px; font-size: 14px; }
+.button.wide { display: block; width: 100%; margin-top: 24px; text-align: center; }
+
+@media (prefers-color-scheme: dark) {
+    .button { color: #1b1815; }
+}
+
+/* 이번 주 말씀 */
+.word {
+    padding: 32px 24px 24px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    text-align: center;
+}
+
+
+.key-sentence {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(24px, 6.5vw, 32px);
+    font-weight: 700;
+    line-height: 1.4;
+    word-break: keep-all;
+}
+
+.reference {
+    margin: 16px 0 0;
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--ink-soft);
+}
+
+.key-verse {
+    margin: 6px 0 0;
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    word-break: keep-all;
+}
+
+.sermon-title {
+    margin: 24px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+/* 오늘의 묵상 */
+.today {
+    margin-top: 16px;
+    padding: 20px 24px;
+    border-radius: 16px;
+    background: var(--today);
+}
+
+.today-heading {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.today .confession {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.55;
+    word-break: keep-all;
+}
+
+.today .action {
+    margin: 14px 0 0;
+    font-size: 15px;
+}
+
+.tag {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.today.sunday .button { margin-top: 16px; }
+
+/* 본문 블록 */
+.block { margin-top: 32px; }
+
+.block h2 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-soft);
+}
+
+.block p { margin: 0; }
+
+.summary { margin: 0; padding-left: 20px; }
+.summary li + li { margin-top: 8px; }
+
+blockquote {
+    margin: 0 0 12px;
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.7;
+    word-break: keep-all;
+}
+
+blockquote::before { content: "“"; color: var(--accent); }
+blockquote::after { content: "”"; color: var(--accent); }
+
+/* 여러 절인 본문: 절 번호를 붙여 한 절씩 */
+.verses {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.7;
+    word-break: keep-all;
+}
+
+.verses li + li { margin-top: 6px; }
+.verse-no { margin-right: 6px; font-family: inherit; font-size: 12px; color: var(--accent); }
+
+.references { font-size: 14px; color: var(--ink-soft); }
+
+.week { margin: 0; padding: 0; list-style: none; }
+
+.week li {
+    display: flex;
+    gap: 14px;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.week li.is-today {
+    border-radius: 12px;
+    border-bottom-color: transparent;
+    background: var(--today);
+}
+
+.week .day {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 28px;
+    text-align: center;
+}
+
+.week .q { font-weight: 500; }
+.week .a { margin-top: 4px; font-size: 14px; color: var(--ink-soft); }
+
+.hint { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); }
+
+/* 위젯 미리보기: 안드로이드 홈 화면 위젯과 같은 구성 (말풍선 · 그림 · 핵심 문장 · 하트) */
+.widget-preview {
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px;
+    border-radius: 16px;
+    background: #7f9aa3;
+}
+
+.widget {
+    width: 100%;
+    max-width: 340px;
+    padding: 18px;
+    border-radius: 24px;
+    background: var(--widget);
+    color: var(--widget-ink);
+}
+
+.widget-bubble {
+    position: relative;
+    width: fit-content;
+    max-width: 92%;
+    margin: 0 auto;
+    padding: 7px 14px;
+    border-radius: 18px;
+    background: var(--widget-bubble);
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.widget-bubble span {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.widget-bubble::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 12px;
+    height: 12px;
+    background: var(--widget-bubble);
+    transform: translateX(-50%) rotate(45deg);
+    border-radius: 2px;
+}
+
+.widget-art { display: block; width: 100%; max-height: 120px; margin: 10px 0 6px; }
+
+.widget-foot { display: flex; align-items: flex-end; gap: 8px; }
+.widget-foot > div { flex: 1; min-width: 0; }
+
+.widget-key {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    word-break: keep-all;
+}
+
+.widget-ref { margin: 2px 0 0; font-size: 12px; color: var(--widget-ink-soft); }
+.widget-verse {
+    margin: 2px 0 0;
+    font-family: var(--serif);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--widget-ink-soft);
+    word-break: keep-all;
+}
+.widget-heart { flex: none; width: 24px; height: 24px; margin: 0 4px 4px; fill: #9aa5aa; }
+
+/* 등록한 설교 */
+.history { margin: 0; padding: 0; list-style: none; }
+
+.history a {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.history-title { font-weight: 500; }
+.history-meta { font-size: 13px; color: var(--ink-soft); }
+.failed { color: #b3261e; }
+
+/* 빈 화면 */
+.empty {
+    padding: 48px 24px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    text-align: center;
+}
+
+.empty p { margin: 16px 0 24px; color: var(--ink-soft); }
+
+/* 등록 폼 */
+.page-title { margin: 0 0 8px; font-family: var(--serif); font-size: 26px; }
+.lead { margin: 0 0 24px; color: var(--ink-soft); }
+
+.register fieldset {
+    margin: 0 0 16px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+.register legend { padding: 0 6px; font-weight: 700; }
+
+.register input[type="url"],
+.register textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px var(--sans);
+}
+
+.register input[type="file"] { width: 100%; font: 14px var(--sans); color: var(--ink); }
+
+.alert {
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #fbe3e1;
+    color: #8c1d18;
+}
+
+/* 처리 중 */
+.progress { padding: 32px 0; text-align: center; }
+
+.steps {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 8px 0 16px;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.steps li { display: flex; align-items: center; gap: 10px; color: var(--ink-soft); }
+.steps li::before {
+    content: "";
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+}
+.steps li.done::before { border-color: var(--accent); background: var(--accent); }
+.steps li.current { color: var(--ink); font-weight: 700; }
+.steps li.current::before { border-color: var(--accent); }
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 20px;
+    border: 3px solid var(--line);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 상단 메뉴 */
+.nav { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+.nav a:not(.button) { color: var(--ink-soft); text-decoration: none; }
+
+/* 교회 채널 */
+.channel-card { text-align: left; }
+.channel-name { margin: 0 0 8px; font-family: var(--serif); font-size: 22px; }
+.row-buttons { display: flex; gap: 8px; margin-top: 16px; }
+.button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.register .text-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px var(--sans);
+}
+
+/* 브라우저가 기본으로 그리는 부분도 팔레트로 */
+::selection { background: var(--accent-soft); color: var(--ink); }
+input, textarea { caret-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+a { text-underline-offset: 3px; }
+html { scrollbar-color: var(--line) transparent; }
+
+/* 앱 안: 위젯 추가 안내 */
+.pin-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 16px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--accent-soft);
+}
+.pin-banner[hidden] { display: none; }
+.pin-banner p { margin: 0; flex: 1; font-size: 14px; line-height: 1.5; }
+.pin-banner .button { flex: none; }
+[data-pin-widget][hidden], [data-pin-done][hidden], [data-outside-app][hidden], [data-day][hidden] { display: none; }
+
+/* 오늘 아멘 (0.7 이상 앱 안에서만 보임) */
+.amen { display: flex; align-items: center; gap: 12px; margin: 16px 0; }
+.amen-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+}
+.amen-button svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2; }
+.amen-button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.amen-button[aria-pressed="true"] svg { fill: var(--accent); }
+.amen-count { margin: 0; font-size: 14px; color: var(--ink-soft); }
+
+/* 앱(WebView) 안에서는 관리자 기능과 앱 설치 안내를 감춘다 */
+.in-app [data-admin], .in-app [data-outside-app] { display: none !important; }
+
+/* 하단 탭과 당겨서 새로 고침 표시 (0.5 이상 앱 안에서만 보임) */
+.tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 15;
+    display: flex;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+}
+.tabbar a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 60px;
+    color: var(--ink-soft);
+    font-size: 12px;
+    text-decoration: none;
+}
+.tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tabbar a[aria-current] { color: var(--accent); font-weight: 700; }
+.has-tabbar .page { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+/* 홈: 고른 탭의 구역만 보인다 */
+[data-current-tab="today"] [data-tab]:not([data-tab="today"]),
+[data-current-tab="past"] [data-tab]:not([data-tab="past"]),
+[data-current-tab="settings"] [data-tab]:not([data-tab="settings"]) { display: none !important; }
+.settings-list { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+.settings-list > * {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 52px;
+    margin: 0;
+    padding: 0 18px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: none;
+    color: var(--ink);
+    font: 15px var(--sans);
+    text-align: left;
+    text-decoration: none;
+}
+.settings-list > :first-child { border-top: 0; }
+.settings-list p { color: var(--ink-soft); }
+.pull {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    z-index: 20;
+    transform: translateX(-50%);
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+
+/* 매일 아침 알림 (앱 안에서만 보임) */
+.reminder-row { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+.reminder-row input[type="time"] {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px var(--sans);
+}
+
+/* hidden 속성은 항상 숨긴다. .button.wide의 display:block이 hidden을 이겨서
+   옛 앱(0.4)에 "오늘의 말씀 카드 보내기" 버튼이 보이던 문제(원스토어 검증 지적)를 막는다 */
+[hidden] { display: none !important; }
+
+/* 우리 교회 주소 입력·승인 상태 화면 (앱 0.6, /start · /c/{id}) */
+:root { --field-line: #cbbcaa; --placeholder: #857a6e; }
+@media (prefers-color-scheme: dark) { :root { --field-line: #5c5249; --placeholder: #8f8478; } }
+
+.onboard { display: flex; flex-direction: column; min-height: 100svh; padding-top: 40px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+.onboard-hero { text-align: center; }
+.onboard-art { display: block; width: 148px; height: auto; margin: 0 auto 20px; }
+.onboard-art.is-muted { filter: grayscale(1); opacity: 0.6; }
+.onboard-eyebrow { margin: 0 0 6px; color: var(--accent); font-weight: 700; font-size: 15px; }
+.onboard-title { margin: 0; font-family: var(--serif); font-size: clamp(24px, 6.6vw, 30px); font-weight: 700; line-height: 1.4; }
+.onboard-lead { max-width: 22em; margin: 12px auto 0; color: var(--ink-soft); }
+.onboard-form { margin-top: 32px; }
+
+.field-label { display: block; margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+.field-label .optional { color: var(--ink-soft); font-weight: 400; }
+.field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 0 6px 0 16px;
+    border: 1.5px solid var(--field-line);
+    border-radius: 14px;
+    background: var(--surface);
+}
+.field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field input { flex: 1; min-width: 0; height: 52px; padding: 0; border: 0; outline: none; background: transparent; color: var(--ink); font: 16px var(--sans); }
+.field input::placeholder { color: var(--placeholder); }
+.field:has(input[aria-invalid="true"]) { border-color: #b3261e; }
+.field-hint { margin: 8px 2px 0; color: var(--ink-soft); font-size: 13px; }
+
+.link-button { display: inline-block; min-height: 44px; margin-top: 12px; padding: 0; border: 0; background: none; color: var(--accent); font: 500 14px var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.contact { margin-top: 4px; }
+.onboard .alert { margin: 12px 0 0; font-size: 14px; }
+.onboard .button.wide { min-height: 56px; margin-top: 24px; font-size: 16px; }
+.onboard .button.wide:disabled { opacity: 0.7; }
+.quiet-link { display: block; margin: 8px auto 0; padding: 12px; color: var(--ink-soft); font-size: 14px; text-align: center; text-underline-offset: 3px; }
+
+/* 세 단계·세 기능: 아이콘 + 한 줄. 화면 아래쪽에 붙는다 */
+.flow { display: flex; gap: 8px; margin: auto 0 0; padding: 24px 0 0; list-style: none; }
+.onboard-hero + .flow { margin-top: 40px; }
+.flow li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--ink-soft); font-size: 13px; line-height: 1.4; text-align: center; }
+.flow .icon { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--accent-soft); fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nowrap { white-space: nowrap; }
+.onboard.is-centered { justify-content: center; padding-top: 24px; }

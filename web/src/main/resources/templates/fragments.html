@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">레마</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+    <link rel="stylesheet" th:href="@{/rema.css}">
+    <!-- 레마 안드로이드 앱(WebView) 안에서는 관리자 메뉴와 앱 설치 안내를 숨긴다 -->
+    <script>if (window.RemaApp) document.documentElement.classList.add("in-app");</script>
+</head>
+<body>
+
+<header th:fragment="header" class="topbar">
+    <a class="brand" th:href="@{/}">레마</a>
+    <nav class="nav">
+        <a th:href="@{/admin/churches}" data-admin>교회 관리</a>
+        <a th:href="@{/app}" data-outside-app>앱 설치</a>
+        <a class="button small" th:href="@{/new}" data-admin>말씀 등록</a>
+    </nav>
+    <div class="pull" data-pull aria-hidden="true" hidden>↓ 당겨서 새로 고침</div>
+    <!-- 하단 탭: RemaApp.appVersion이 있는 레마 앱(0.5 이상)에서만 보인다. 홈에서는 [data-tab] 구역을 탭별로 나눠 보여준다 -->
+    <nav class="tabbar" data-tabbar aria-label="주 메뉴" hidden>
+        <a th:href="@{/} + '#today'" data-tab-link="today">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2zM12 6.5v13"/></svg>
+            <span>오늘</span>
+        </a>
+        <a th:href="@{/} + '#past'" data-tab-link="past">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+            <span>지난 말씀</span>
+        </a>
+        <a th:href="@{/} + '#settings'" data-tab-link="settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+            <span>설정</span>
+        </a>
+    </nav>
+    <script>
+        // 위젯 추가 요청. 홈 화면의 위젯 추가 버튼들이 쓴다
+        function remaPinWidget() {
+            if (!window.RemaApp.pinWidget()) {
+                alert('이 폰에서는 앱에서 바로 위젯을 추가할 수 없어요. 홈 화면 빈 곳을 길게 누르고 위젯 → 레마를 골라 주세요.');
+            }
+        }
+        // 하단 탭과 당겨서 새로 고침 (appVersion이 없는 옛 앱·일반 브라우저에서는 아무것도 하지 않는다)
+        (function () {
+            var app = window.RemaApp;
+            if (!app || typeof app.appVersion !== 'function') return;
+            var root = document.documentElement, path = location.pathname;
+            if (root.hasAttribute('data-no-tabs')) return; // 주소 입력·승인 대기 화면
+            // 0.6 이상 앱은 폰에 저장한 우리 교회 홈(/c/{id})을, 그 전 앱은 기본 교회 홈(/)을 쓴다
+            var church = typeof app.churchId === 'function' ? app.churchId() : '';
+            var home = church ? '/c/' + encodeURIComponent(church) : '/';
+            var isHome = path === home || (!church && path === '/index.html');
+            var links = Array.prototype.slice.call(document.querySelectorAll('[data-tab-link]'));
+            links.forEach(function (a) { a.setAttribute('href', home + '#' + a.getAttribute('data-tab-link')); });
+            Array.prototype.forEach.call(document.querySelectorAll('.brand'), function (a) { a.setAttribute('href', home); });
+            var current = function () {
+                if (!isHome) return path.indexOf('/sermons/') === 0 ? 'past' : path.indexOf('/privacy') === 0 ? 'settings' : '';
+                var name = location.hash.slice(1);
+                return name === 'past' || name === 'settings' ? name : 'today';
+            };
+            var apply = function () {
+                var tab = current();
+                if (isHome) root.setAttribute('data-current-tab', tab);
+                // 0.6 이상 앱: 뒤로가기가 지난 말씀·설정 탭에서 오늘 탭으로 돌아가도록 알린다
+                if (typeof app.setTab === 'function') app.setTab(isHome ? tab : '');
+                links.forEach(function (a) {
+                    if (a.getAttribute('data-tab-link') === tab) a.setAttribute('aria-current', 'page');
+                    else a.removeAttribute('aria-current');
+                });
+            };
+            root.classList.add('has-tabbar');
+            document.querySelector('[data-tabbar]').hidden = false;
+            apply();
+            links.forEach(function (a) {
+                a.addEventListener('click', function (e) {
+                    if (!isHome) return; // 다른 화면에서는 홈의 해당 탭으로 이동
+                    e.preventDefault();
+                    // 탭 전환은 방문 기록에 쌓지 않는다: 뒤로가기 한 번이면 앱이 닫힌다
+                    location.replace('#' + a.getAttribute('data-tab-link'));
+                    apply();
+                    window.scrollTo(0, 0);
+                });
+            });
+            window.addEventListener('hashchange', apply);
+
+            // 맨 위에서 아래로 당겼다 놓으면 새로 고침
+            var pull = document.querySelector('[data-pull]'), startY = null, far = false;
+            document.addEventListener('touchstart', function (e) {
+                startY = window.scrollY <= 0 && e.touches.length === 1 ? e.touches[0].clientY : null;
+            }, { passive: true });
+            document.addEventListener('touchmove', function (e) {
+                if (startY === null) return;
+                var dy = e.touches[0].clientY - startY;
+                far = dy > 110;
+                pull.hidden = dy < 30 || window.scrollY > 0;
+                pull.textContent = far ? '↻ 놓으면 새로 고침' : '↓ 당겨서 새로 고침';
+            }, { passive: true });
+            var end = function () {
+                if (startY !== null && far && !pull.hidden) {
+                    pull.textContent = '새로 고치는 중…';
+                    app.refresh();
+                } else {
+                    pull.hidden = true;
+                }
+                startY = null;
+                far = false;
+            };
+            document.addEventListener('touchend', end);
+            document.addEventListener('touchcancel', function () { far = false; end(); });
+        })();
+    </script>
+</header>
+
+<!-- 말씀 카드 본문. sermon(완료된 설교)이 필요. 오늘 요일은 today-script가 폰 시계로 골라 보여준다 -->
+<div th:fragment="card(sermon)" th:with="card=${sermon.card()}">
+    <section class="word">
+        <h1 class="key-sentence" th:text="${card.keySentence()}">예수님만이 유일한 길이십니다</h1>
+        <p class="reference" th:unless="${card.scriptureReferences().isEmpty()}"
+           th:text="'— ' + ${card.scriptureReferences()[0]}">— 요한복음 14:6</p>
+        <p class="key-verse" th:unless="${#strings.isEmpty(card.keyVerse())}" th:text="${card.keyVerse()}">내가 곧 길이요 진리요 생명이니</p>
+        <p class="sermon-title" th:text="'이번 주 말씀 · ' + ${card.sermonTitle()}">이번 주 말씀 · 왜 한 길인가</p>
+    </section>
+
+    <section class="today" th:each="m, it : ${card.dailyMeditations()}" th:data-day="${it.index}" hidden>
+        <h2 class="today-heading" th:text="${m.day()} + '요일 묵상'">월요일 묵상</h2>
+        <p class="confession" th:text="${m.confession()}">고백</p>
+        <p class="action"><span class="tag">오늘의 실천</span> <span th:text="${m.action()}">실천</span></p>
+    </section>
+    <section class="today sunday" data-day="-1" hidden>
+        <h2 class="today-heading">주일</h2>
+        <p class="confession">이번 주 설교가 올라오면 새 한 주의 말씀이 시작됩니다.</p>
+        <a class="button" th:href="@{/new}" data-admin>오늘 설교 등록하기</a>
+    </section>
+    <!-- 오늘 아멘. 0.7 이상 레마 앱의 홈에서만 보인다 (home.html이 RemaApp.toggleAmen을 확인해 연다). 위젯 하트와 같은 아멘이다 -->
+    <section class="amen" data-amen hidden>
+        <button class="amen-button" type="button" data-amen-toggle aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5,3c-1.74,0 -3.41,0.81 -4.5,2.09C10.91,3.81 9.24,3 7.5,3 4.42,3 2,5.42 2,8.5c0,3.78 3.4,6.86 8.55,11.54L12,21.35l1.45,-1.32C18.6,15.36 22,12.28 22,8.5 22,5.42 19.58,3 16.5,3z"/></svg>
+            <span>아멘</span>
+        </button>
+        <p class="amen-count" data-amen-count></p>
+    </section>
+
+    <section class="block">
+        <h2>설교 요약</h2>
+        <ol class="summary">
+            <li th:each="line : ${card.summary()}" th:text="${line}">요약</li>
+        </ol>
+    </section>
+
+    <section class="block">
+        <h2>이번 주 적용</h2>
+        <p th:text="${card.application()}">적용</p>
+    </section>
+
+    <section class="block">
+        <h2>본문</h2>
+        <ol class="verses" th:if="${!#lists.isEmpty(quoteVerses)}">
+            <li th:each="v : ${quoteVerses}"><sup class="verse-no" th:text="${v.number()}">1</sup><span th:text="${v.text()}">절</span></li>
+        </ol>
+        <blockquote th:if="${#lists.isEmpty(quoteVerses) and !#strings.isEmpty(card.scriptureQuote())}" th:text="${card.scriptureQuote()}">구절</blockquote>
+        <p class="references" th:text="${#strings.listJoin(card.scriptureReferences(), ' · ')} + (${bibleVersion} != null ? ' (' + ${bibleVersion} + ')' : '')">구절 목록</p>
+    </section>
+
+    <section class="block">
+        <h2>한 주 묵상</h2>
+        <ul class="week">
+            <li th:each="m, it : ${card.dailyMeditations()}" th:data-week-day="${it.index}">
+                <span class="day" th:text="${m.day()}">월</span>
+                <div>
+                    <p class="q" th:text="${m.confession()}">고백</p>
+                    <p class="a" th:text="${m.action()}">실천</p>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+</div>
+
+<!-- 오늘 날짜·요일을 폰 시계로 계산해 [data-today-label]을 채우고, 오늘 것([data-day])만 보이게 한다.
+     정적 사이트(Cloudflare Pages)에서도 자정이 지나면 맞게 바뀌도록 서버가 아닌 페이지에서 계산한다 -->
+<script th:fragment="today-script">
+    function remaShowDay(now) {
+        var d = now.getDay(), i = String(d === 0 ? -1 : d - 1); // 월~토 0~5, 주일 -1
+        var label = document.querySelector('[data-today-label]');
+        if (label) label.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + '일월화수목금토'.charAt(d) + '요일';
+        Array.prototype.forEach.call(document.querySelectorAll('[data-day]'), function (el) { el.hidden = el.getAttribute('data-day') !== i; });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-week-day]'), function (el) { el.classList.toggle('is-today', el.getAttribute('data-week-day') === i); });
+    }
+    remaShowDay(new Date());
+</script>
+
+</body>
+</html>

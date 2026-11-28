@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" data-no-tabs>
+<head th:replace="~{fragments :: head(${church.name} + ' · 레마')}"></head>
+<body>
+<main class="page onboard is-centered" th:with="rejected=${church.status.name() == 'REJECTED'}">
+    <section class="onboard-hero">
+        <img class="onboard-art" th:classappend="${rejected} ? 'is-muted'" th:src="@{/illustration.svg}" alt="" width="160" height="120">
+        <p class="onboard-eyebrow" th:text="${church.name}">우리교회</p>
+        <!-- 신청·보류는 교인에게 똑같이 '준비 중'으로 보인다 -->
+        <th:block th:unless="${rejected}">
+            <h1 class="onboard-title">레마를 준비하고 있어요</h1>
+            <p class="onboard-lead" data-notify-app hidden>교회 공식 채널인지 확인한 뒤 열어 드려요.<br>열리면 알림으로 알려 드릴게요.</p>
+            <p class="onboard-lead" data-notify-browser>교회 공식 채널인지 확인한 뒤 열어 드려요.<br>열리면 이 화면에서 바로 이번 주 말씀이 보여요.</p>
+        </th:block>
+        <th:block th:if="${rejected}">
+            <h1 class="onboard-title">아직 레마를 지원하지 않는 교회예요</h1>
+            <p class="onboard-lead">교회 사정에 따라 지금은 열지 못했어요.</p>
+        </th:block>
+    </section>
+
+    <a class="button wide" th:if="${rejected}" th:href="@{/start}">다른 교회 주소 넣기</a>
+
+    <th:block th:unless="${rejected}">
+        <ul class="flow" aria-label="열리면 이렇게 받아요">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15h8M8 11h5"/></svg>홈 화면 위젯</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15L6 16zM10 20a2 2 0 0 0 4 0"/></svg>아침 알림</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg>말씀 카드 나누기</li>
+        </ul>
+        <a class="quiet-link" th:href="@{/start}">다른 교회로 바꾸기</a>
+    </th:block>
+</main>
+<script>
+    // 레마 앱 0.6 이상만 승인 알림을 보낸다
+    if (window.RemaApp && typeof window.RemaApp.setChurch === 'function') {
+        document.querySelector('[data-notify-app]') && (document.querySelector('[data-notify-app]').hidden = false);
+        document.querySelector('[data-notify-browser]') && (document.querySelector('[data-notify-browser]').hidden = true);
+    }
+</script>
+</body>
+</html>

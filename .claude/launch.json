@@ -1,0 +1,22 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "rema-web",
+      "runtimeExecutable": "./gradlew",
+      "runtimeArgs": [
+        ":web:bootRun"
+      ],
+      "port": 8080
+    },
+    {
+      "name": "rema-web-local",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "OPENAI_API_KEY=local-preview REMA_ADMIN_PASSWORD=local-preview REMA_SITE_DEPLOY= ./gradlew :web:bootRun --args='--server.port=8091'"
+      ],
+      "port": 8091
+    }
+  ]
+}

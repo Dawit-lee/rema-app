@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('레마')}"></head>
+<body>
+<main class="page">
+    <header th:replace="~{fragments :: header}"></header>
+    <p class="date" data-today-label data-tab="today"></p>
+
+    <!-- 레마 안드로이드 앱 안에서만 보인다 (window.RemaApp) -->
+    <section class="pin-banner" data-pin-banner data-tab="today" hidden>
+        <p>홈 화면에 레마 위젯을 놓으면 앱을 열지 않아도 매일 말씀이 보여요.</p>
+        <button class="button small" type="button" data-pin-widget>위젯 추가</button>
+    </section>
+
+    <th:block th:if="${current != null}">
+        <p class="alert" th:if="${church != null and church.status.name() == 'STOPPED'}" data-tab="today">
+            지금은 이 교회 레마가 잠시 쉬고 있어요. 지난 말씀은 그대로 볼 수 있어요.</p>
+
+        <!-- data-tab: 0.5 이상 앱에서는 하단 탭(오늘·지난 말씀·설정)별로 나눠 보인다. 브라우저에서는 한 화면에 모두 보인다 -->
+        <div data-tab="today">
+            <div th:replace="~{fragments :: card(${current})}"></div>
+
+            <!-- 0.5 이상 레마 앱에서만 보인다 (RemaApp.shareToday) -->
+            <button class="button wide ghost" type="button" data-share-card hidden>오늘의 말씀 카드 보내기</button>
+        </div>
+
+        <!-- 0.5 이상 레마 앱에서만 보인다 (RemaApp.setReminder) -->
+        <section class="block reminder" data-reminder data-tab="settings" hidden>
+            <h2>매일 아침 알림</h2>
+            <p class="hint">정한 시각에 오늘의 고백을 알림으로 보내 드려요. 주일은 쉬어요.</p>
+            <div class="reminder-row">
+                <input type="time" value="07:00" data-reminder-time aria-label="알림 시각">
+                <button class="button small" type="button" data-reminder-toggle>알림 켜기</button>
+            </div>
+            <p class="hint" data-reminder-status></p>
+        </section>
+
+        <section class="block" id="widget" data-tab="settings">
+            <h2>위젯 미리보기</h2>
+            <div class="widget-preview" th:with="card=${current.card()},
+                    ref=${card.scriptureReferences().isEmpty()} ? '' : ${card.scriptureReferences()[0]} + ' · '">
+                <div class="widget">
+                    <p class="widget-bubble">
+                        <span th:each="m, it : ${card.dailyMeditations()}" th:data-day="${it.index}" th:text="${m.confession()}" hidden>오늘의 고백</span>
+                        <span data-day="-1" hidden>오늘은 주일이에요. 새 말씀을 기다려요!</span>
+                    </p>
+                    <img class="widget-art" th:src="@{/illustration.svg}" alt="">
+                    <div class="widget-foot">
+                        <div>
+                            <p class="widget-key" th:text="${card.keySentence()}">핵심 문장</p>
+                            <p class="widget-ref">
+                                <span th:each="m, it : ${card.dailyMeditations()}" th:data-day="${it.index}" th:text="${ref} + ${m.day()} + '요일 묵상'" hidden>구절 · 요일</span>
+                                <span data-day="-1" th:text="${ref} + '지난 한 주의 말씀'" hidden>구절 · 지난 한 주</span>
+                            </p>
+                            <p class="widget-verse" th:unless="${#strings.isEmpty(card.keyVerse())}" th:text="${card.keyVerse()}">본문 말씀</p>
+                        </div>
+                        <svg class="widget-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5,3c-1.74,0 -3.41,0.81 -4.5,2.09C10.91,3.81 9.24,3 7.5,3 4.42,3 2,5.42 2,8.5c0,3.78 3.4,6.86 8.55,11.54L12,21.35l1.45,-1.32C18.6,15.36 22,12.28 22,8.5 22,5.42 19.58,3 16.5,3zM12.1,18.55l-0.1,0.1 -0.1,-0.1C7.14,14.24 4,11.39 4,8.5 4,6.5 5.5,5 7.5,5c1.54,0 3.04,0.99 3.57,2.36h1.87C13.46,5.99 14.96,5 16.5,5c2,0 3.5,1.5 3.5,3.5 0,2.89 -3.14,5.74 -7.9,10.05z"/></svg>
+                    </div>
+                </div>
+            </div>
+            <p class="hint" data-outside-app>안드로이드 앱을 설치하면 홈 화면에 이 모습의 위젯을 놓을 수 있어요. <a th:href="@{/app}">앱 설치하기</a></p>
+            <button class="button wide" type="button" data-pin-widget hidden>홈 화면에 위젯 추가</button>
+            <p class="hint" data-pin-done hidden>홈 화면에 레마 위젯이 있어요. 매일 자정이 지나면 그날의 묵상으로 바뀌어요.</p>
+        </section>
+
+    </th:block>
+
+    <section class="empty" th:if="${current == null}" data-tab="today">
+        <img class="onboard-art" th:src="@{/illustration.svg}" alt="" width="160" height="120">
+        <h1 class="key-sentence">아직 이번 주 말씀이 없어요</h1>
+        <p>교회 유튜브에 주일 설교가 올라오면<br>한 주 동안 붙들 말씀 카드를 만들어 드려요.</p>
+        <a class="button" th:href="@{/new}" data-admin>말씀 등록하기</a>
+    </section>
+
+    <p class="hint" th:if="${sermons.isEmpty()}" data-tab="past">아직 지난 말씀이 없어요. 주일 설교가 카드로 만들어지면 여기에 쌓여요.</p>
+
+    <section class="block" th:unless="${sermons.isEmpty()}" data-tab="past">
+        <h2>지난 말씀</h2>
+        <ul class="history">
+            <li th:each="s : ${sermons}" th:data-admin="${s.status().name() != 'DONE'} ? 'admin'">
+                <a th:href="@{/sermons/{id}(id=${s.id()})}">
+                    <span class="history-title"
+                          th:text="${s.card() != null} ? ${s.card().sermonTitle()} : ${s.source()}">제목</span>
+                    <span class="history-meta">
+                        <span th:text="${#strings.substring(s.createdAt(), 0, 10)}">2026-10-26</span>
+                        · <span th:classappend="${s.status().name() == 'FAILED'} ? 'failed'"
+                                th:text="${s.status().label()}">완료</span>
+                    </span>
+                </a>
+            </li>
+        </ul>
+    </section>
+
+    <!-- 0.6 이상 레마 앱의 설정 탭에서만 보인다 (RemaApp.setChurch) -->
+    <section class="block" data-church-settings data-tab="settings" hidden>
+        <h2>우리 교회</h2>
+        <div class="settings-list">
+            <p th:text="${church != null} ? ${church.name} : '교회'">예시교회</p>
+            <a th:href="@{/start}">우리 교회 바꾸기</a>
+        </div>
+    </section>
+
+    <section class="block" data-church-settings data-tab="settings" hidden>
+        <h2>함께하기</h2>
+        <p class="hint">레마는 광고 없이 운영돼요. 교회 단위로 레마를 함께 꾸려 가고 싶으시면 연락해 주세요.
+            <a th:if="${!#strings.isEmpty(contactEmail)}" th:href="'mailto:' + ${contactEmail}" th:text="${contactEmail}">메일</a></p>
+    </section>
+
+    <!-- 0.5 이상 레마 앱의 설정 탭에서만 보인다 (RemaApp.appVersion) -->
+    <section class="block" data-app-settings data-tab="settings" hidden>
+        <h2>앱</h2>
+        <div class="settings-list">
+            <button type="button" data-app-reload>새로 고침</button>
+            <a th:href="@{/privacy}">개인정보처리방침</a>
+            <p data-app-version></p>
+        </div>
+    </section>
+</main>
+<script th:replace="~{fragments :: today-script}"></script>
+<script>
+    // 레마 안드로이드 앱(WebView)에서만 window.RemaApp이 있다.
+    (function () {
+        var app = window.RemaApp;
+        if (!app) return;
+        var all = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+        var refresh = function () {
+            var has = app.hasWidget();
+            all('[data-outside-app]').forEach(function (el) { el.hidden = true; });
+            all('[data-pin-banner]').forEach(function (el) { el.hidden = has; });
+            all('[data-pin-widget]').forEach(function (el) { el.hidden = has; });
+            all('[data-pin-done]').forEach(function (el) { el.hidden = !has; });
+        };
+        all('[data-pin-widget]').forEach(function (button) {
+            button.addEventListener('click', remaPinWidget);
+        });
+        refresh();
+
+        // 말씀 카드 공유 (0.5 이상 앱)
+        if (typeof app.shareToday === 'function') {
+            all('[data-share-card]').forEach(function (button) {
+                button.hidden = false;
+                button.addEventListener('click', function () { app.shareToday(); });
+            });
+        }
+
+        // 매일 아침 알림 (0.5 이상 앱)
+        var reminder = document.querySelector('[data-reminder]');
+        if (reminder && typeof app.setReminder === 'function') {
+            var input = reminder.querySelector('[data-reminder-time]');
+            var toggle = reminder.querySelector('[data-reminder-toggle]');
+            var status = reminder.querySelector('[data-reminder-status]');
+            var show = function (message) {
+                var time = app.reminderTime();
+                if (time) input.value = time;
+                toggle.textContent = time ? '알림 끄기' : '알림 켜기';
+                status.textContent = message || (time ? '매일 ' + time + '에 알려 드려요.' : '');
+            };
+            reminder.hidden = false;
+            show();
+            toggle.addEventListener('click', function () {
+                var result = app.setReminder(app.reminderTime() ? '' : (input.value || '07:00'));
+                if (result === 'invalid') show('시각을 다시 골라 주세요.');
+                else if (result === 'ok') show();
+            });
+            // 알림이 켜져 있으면 시각을 바꾸는 즉시 반영
+            input.addEventListener('change', function () {
+                if (app.reminderTime() && input.value) { app.setReminder(input.value); show(); }
+            });
+            window.remaReminderChanged = function (granted) {
+                show(granted ? '' : '알림이 허용되지 않았어요. 폰 설정 → 애플리케이션 → 레마 → 알림에서 켜 주세요.');
+            };
+        }
+
+        // 오늘 우리 교회 아멘 수 (0.7 이상 앱). 숫자를 못 받아도(오프라인) 하트는 그대로 동작한다
+        var amen = document.querySelector('[data-amen]');
+        if (amen && typeof app.toggleAmen === 'function') {
+            var amenButton = amen.querySelector('[data-amen-toggle]');
+            var amenText = amen.querySelector('[data-amen-count]');
+            var amenCount = null; // 서버에서 받은 오늘 수. 모르면 null
+            var showAmen = function () {
+                var mine = app.amenToday();
+                amenButton.setAttribute('aria-pressed', String(mine));
+                if (amenCount === null) { amenText.textContent = ''; return; }
+                var n = Math.max(amenCount, mine ? 1 : 0); // 내 아멘이 아직 못 올라갔어도 나는 센다
+                amenText.textContent = n > 0 ? '오늘 우리 교회 ' + n + '명이 아멘했어요' : '오늘 우리 교회 첫 아멘을 남겨 주세요';
+            };
+            var loadAmen = function () {
+                var church = app.churchId();
+                if (!church || !window.fetch) return showAmen();
+                fetch('/api/churches/' + encodeURIComponent(church) + '/amens', { cache: 'no-store' })
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .then(function (body) { if (body) amenCount = body.count; showAmen(); })
+                    .catch(showAmen);
+            };
+            amen.hidden = false;
+            amenButton.addEventListener('click', function () {
+                var mine = app.toggleAmen(); // 폰에 저장하고 위젯을 다시 그린 뒤 서버에 숫자만 올린다
+                if (amenCount !== null) amenCount = Math.max(0, amenCount + (mine ? 1 : -1));
+                showAmen();
+            });
+            loadAmen();
+            document.addEventListener('visibilitychange', function () { if (!document.hidden) loadAmen(); });
+        }
+
+        // 우리 교회·함께하기 (0.6 이상 앱)
+        if (typeof app.setChurch === 'function') {
+            all('[data-church-settings]').forEach(function (el) { el.hidden = false; });
+        }
+
+        // 설정 탭의 앱 항목 (하단 탭이 있는 앱)
+        var settings = document.querySelector('[data-app-settings]');
+        if (typeof app.appVersion === 'function') {
+            settings.hidden = false;
+            settings.querySelector('[data-app-version]').textContent = '레마 앱 ' + app.appVersion();
+            settings.querySelector('[data-app-reload]').addEventListener('click', function () { app.refresh(); });
+        }
+
+        // 확인 창에서 추가한 뒤 앱으로 돌아오면 버튼을 숨긴다
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+    })();
+</script>
+</body>
+</html>

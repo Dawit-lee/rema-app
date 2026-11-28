@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Rema" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">@color/rema_accent</item>
+        <item name="android:windowBackground">@color/rema_paper</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

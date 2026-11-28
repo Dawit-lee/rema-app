@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('말씀 등록 · 레마')}"></head>
+<body>
+<main class="page">
+    <header th:replace="~{fragments :: header}"></header>
+
+    <h1 class="page-title">말씀 등록</h1>
+    <p class="lead">세 가지 중 하나만 넣으면 됩니다. 설교를 받아쓰고 요약해 이번 주 말씀 카드를 만들어요.</p>
+    <p class="alert" th:if="${error}" th:text="${error}">오류</p>
+
+    <form class="register" th:action="@{/sermons}" method="post" enctype="multipart/form-data">
+        <fieldset>
+            <legend>설교 영상 링크</legend>
+            <input type="url" name="youtubeUrl" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+            <p class="hint">유튜브 영상의 음성을 받아씁니다. 개인 검증용 기능이에요.</p>
+        </fieldset>
+        <fieldset>
+            <legend>녹음 파일</legend>
+            <input type="file" name="file" accept="audio/*,.m4a,.mp3,.wav">
+        </fieldset>
+        <fieldset>
+            <legend>설교 메모</legend>
+            <textarea name="memo" rows="7" placeholder="설교를 들으며 적은 내용을 붙여 넣으세요"></textarea>
+        </fieldset>
+        <button class="button wide" type="submit">말씀 카드 만들기</button>
+    </form>
+</main>
+</body>
+</html>
