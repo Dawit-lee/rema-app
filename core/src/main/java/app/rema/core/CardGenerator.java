@@ -30,19 +30,29 @@ public final class CardGenerator {
 
     public static StructuredResponseCreateParams<WordCard> params(
             String sourceText, SourceKind kind, String model, ReasoningEffort effort) {
+        return params(sourceText, kind, null, model, effort);
+    }
+
+    public static StructuredResponseCreateParams<WordCard> params(
+            String sourceText, SourceKind kind, String videoTitle, String model, ReasoningEffort effort) {
         return StructuredResponseCreateParams.<WordCard>builder()
                 .model(model)
                 .maxOutputTokens(16000L)
                 .instructions(CardPrompt.SYSTEM)
-                .input(CardPrompt.userMessage(sourceText, kind))
+                .input(CardPrompt.userMessage(sourceText, kind, videoTitle))
                 .reasoning(Reasoning.builder().effort(effort).build())
                 .text(WordCard.class)
                 .build();
     }
 
     public Result generate(String sourceText, SourceKind kind) {
+        return generate(sourceText, kind, null);
+    }
+
+    /** videoTitle: 유튜브 영상 제목(설교 제목·본문을 그대로 쓰게). 없으면 null */
+    public Result generate(String sourceText, SourceKind kind, String videoTitle) {
         long started = System.currentTimeMillis();
-        StructuredResponse<WordCard> response = openai.responses().create(params(sourceText, kind, model, effort));
+        StructuredResponse<WordCard> response = openai.responses().create(params(sourceText, kind, videoTitle, model, effort));
         double seconds = (System.currentTimeMillis() - started) / 1000.0;
 
         if (response.status().map(s -> !s.equals(ResponseStatus.COMPLETED)).orElse(false)) {

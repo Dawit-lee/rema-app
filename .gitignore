@@ -11,3 +11,7 @@ android/local.properties
 .scratch/
 # wrangler(Cloudflare Pages) 로컬 캐시
 .wrangler/
+# Xcode 로컬 사용자 설정·빌드 산출물
+xcuserdata/
+DerivedData/
+ios/RemaCore/.build/

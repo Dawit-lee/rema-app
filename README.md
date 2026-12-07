@@ -14,19 +14,22 @@
 ## 구조
 
 ```mermaid
-flowchart LR
-    YT["교회 유튜브 채널"] -- "새 설교 감지 · 음성 (yt-dlp)" --> Server
-    subgraph Server["집 Mac · Spring Boot (Java 21)"]
+flowchart TB
+    YT["교회 유튜브 채널"] -- "새 설교 감지 (주일 매시, yt-dlp 목록)" --> Server
+    YT -- "설교 음성 (yt-dlp)" --> Mac["집 Mac<br/>launchd · 음성 전달만"]
+    Mac -- "음성 올리기" --> Server
+    Dev["GitHub main 푸시"] -- "GitHub Actions<br/>테스트 → 빌드 → 교체, 안 뜨면 되돌림" --> Server
+    subgraph Server["AWS · Spring Boot (Java 21)"]
         direction TB
         T["받아쓰기<br/>gpt-4o-transcribe"] --> G["말씀 카드 생성<br/>gpt-5.5 구조화 출력"] --> V["성경 본문 대조<br/>ScriptureVerifier"]
     end
     V -- "공식 본문 조회" --> Bible["holybible.or.kr<br/>개역한글"]
-    Server -- "카드 완성 때 정적 파일로 내보내기" --> Pages["Cloudflare Pages<br/>공개 화면 · /api/current"]
-    Pages --> App["안드로이드 앱<br/>(WebView)"]
-    Pages --> Widget["홈 화면 위젯<br/>(RemoteViews)"]
+    Server --> Tunnel["Cloudflare Tunnel<br/>rema.sarl"]
+    Tunnel --> App["안드로이드 앱<br/>(WebView)"]
+    Tunnel --> Widget["홈 화면 위젯<br/>(RemoteViews)"]
 ```
 
-지금 `rema.sarl`은 Cloudflare Tunnel로 집 Mac에 연결돼 있고, Pages 정적 배포는 시험 주소에서 검증한 뒤 도메인 전환을 앞둔 상태입니다.
+서버는 2026년 11월 19일 집 Mac에서 AWS로 옮겼습니다. 유튜브가 AWS IP의 음성 내려받기를 막아, 음성만 집 Mac이 대신 받아 올립니다.
 
 자세한 구성·처리 흐름·설계 결정은 [ARCHITECTURE.md](ARCHITECTURE.md), 만들면서 겪은 문제와 해결은 [docs/트러블슈팅.md](docs/트러블슈팅.md)에 있습니다.
 
@@ -36,9 +39,10 @@ flowchart LR
 | --- | --- |
 | 서버 | Java 21, Spring Boot 4, Thymeleaf, 가상 스레드, `@Scheduled` cron |
 | AI | OpenAI `gpt-4o-transcribe`(받아쓰기), `gpt-5.5` 구조화 출력(카드 생성) |
+| 아이폰 | SwiftUI, `WKWebView`, WidgetKit 위젯 (출시 전) |
 | 안드로이드 | Java, WebView + JS 브리지, `AppWidgetProvider`/`RemoteViews` 위젯, 알림, `ContentProvider` (androidx 없이) |
 | 외부 도구 | `yt-dlp`, `ffmpeg` |
-| 배포 | 집 Mac(launchd) + Cloudflare Tunnel, 공개 화면은 Cloudflare Pages 정적 배포 |
+| 배포 | AWS(systemd) + Cloudflare Tunnel, GitHub Actions 자동 배포(실패하면 되돌림), 유튜브 음성 전달은 집 Mac(launchd) |
 | 빌드·검증 | Gradle 멀티 프로젝트, JUnit, GitHub Actions |
 
 ## 핵심 숫자
@@ -47,7 +51,6 @@ flowchart LR
 | --- | --- | --- |
 | 설교 1편(34분) 처리 시간 | 2분 남짓 — 받아쓰기 약 105초 + 카드 생성 약 20초 + 음성 받기 수 초 | [ARCHITECTURE.md §2](ARCHITECTURE.md) |
 | 설교 1편 받아쓰기 비용 | 약 $0.2 (300원 안팎). 카드 생성 비용은 별도이며 토큰 수가 서버 로그에 남음 | [docs/출시_로드맵.md](docs/출시_로드맵.md) |
-| 서버 임대 비용 | 0원 — 카드 생성은 집 Mac, 공개 화면은 Cloudflare Pages 무료 플랜 (도메인 비용 제외) | [docs/정적_사이트_배포.md](docs/정적_사이트_배포.md) |
 | 사람 손이 가는 일 | 새 교회 신청 승인 한 번. 이후 주일마다 자동 감지·처리 | 아래 "동작 방식" |
 
 ## 문서
@@ -57,15 +60,15 @@ flowchart LR
 - 트러블슈팅: [docs/트러블슈팅.md](docs/트러블슈팅.md) — 실제로 겪은 문제를 문제 → 원인 → 해결 → 배운 점으로 정리
 - 원스토어: [docs/원스토어_등록.md](docs/원스토어_등록.md) — 등록비·테스터 요건 없이 가장 빠른 정식 출시
 - 플레이스토어: [docs/플레이스토어_등록.md](docs/플레이스토어_등록.md) — 내부 테스트로 빠르게 배포, 서명·선언·스토어 문구
-- 밖에서 쓰기: [docs/집_서버_공개하기.md](docs/집_서버_공개하기.md) — 집 Mac + Cloudflare Tunnel, 관리자 비밀번호, 자동 실행
-- Mac이 꺼져도 보이게: [docs/정적_사이트_배포.md](docs/정적_사이트_배포.md) — 공개 화면을 정적 파일로 뽑아 Cloudflare Pages에, 관리자는 `admin.rema.sarl`
+- (옛 구성) 집 Mac 서버: [docs/집_서버_공개하기.md](docs/집_서버_공개하기.md) — 집 Mac + Cloudflare Tunnel, 관리자 비밀번호, 자동 실행. 2026-11-19 AWS로 옮기기 전
+- (지금은 안 씀) 정적 배포: [docs/정적_사이트_배포.md](docs/정적_사이트_배포.md) — 공개 화면을 정적 파일로 뽑아 Cloudflare Pages에
 - 학습 자료: [docs/study-guide/rema-study-guide.pdf](docs/study-guide/rema-study-guide.pdf) — 이 프로젝트로 배우는 Java 21·Spring Boot·AI API·안드로이드 위젯, 플레이스토어 출시 방법 (원본 HTML도 같은 폴더)
 
 ## 동작 방식
 
-0. **교회 신청·승인** — 교인이 앱 첫 화면에 교회 유튜브 주소(채널·영상 모두)를 넣으면 신청이 쌓이고(같은 채널은 한 건), 관리자가 `/admin/churches`에서 공식 채널인지·이단 여부·교회 허락을 확인해 승인·보류·거절·중지합니다. 승인된 교회 수에는 상한(`rema.church-limit`, 기본 5)이 있습니다.
-1. **새 설교 감지** — 주일에는 매시 정각, 그리고 서버가 켜질 때 승인된 교회 채널마다 동영상 목록을 확인합니다(그 밖의 날은 교회 관리 화면의 **지금 확인**). 제목에 설교 구분 단어(기본 "목사")가 든 새 영상만 처리하고, 찬양대 영상·쇼츠·같은 설교 재업로드는 건너뜁니다.
-2. **받아쓰기** — 영상 음성을 내려받아 10분 단위로 나눠 OpenAI `gpt-4o-transcribe`로 받아씁니다. 34분 설교에 약 2분이 걸립니다. `REMA_TRANSCRIBE_ENGINE=LOCAL`이면 이 Mac의 whisper.cpp로 무료로 받아씁니다(아래 [로컬 받아쓰기](#로컬-받아쓰기-무료)).
+0. **교회 신청·승인** — 교인이 앱 첫 화면에 교회 유튜브 주소(채널·영상 모두)를 넣으면 신청이 쌓이고(같은 채널은 한 건), 관리자가 `/admin/churches`에서 공식 채널인지·이단 여부·교회 허락을 확인해 승인·보류·거절·중지합니다. 승인된 교회 수에는 상한(`rema.church-limit`, 기본 10)이 있습니다.
+1. **새 설교 감지** — 주일에는 매시 정각, 그리고 서버가 켜질 때 승인된 교회 채널마다 동영상 목록을 확인합니다(그 밖의 날은 교회 관리 화면의 **지금 확인**). 제목에 설교 구분 단어(기본 "목사")가 든 새 영상만 처리하고, 찬양대 영상·쇼츠·같은 설교 재업로드는 건너뜁니다. 생중계는 방송이 끝난 뒤에 처리합니다.
+2. **받아쓰기** — 집 Mac이 영상 음성을 받아 서버에 올리면 10분 단위로 나눠 OpenAI `gpt-4o-transcribe`로 받아씁니다. 34분 설교에 약 2분이 걸립니다. `REMA_TRANSCRIBE_ENGINE=LOCAL`이면 서버를 돌리는 Mac의 whisper.cpp로 무료로 받아씁니다(아래 [로컬 받아쓰기](#로컬-받아쓰기-무료)).
 3. **말씀 카드** — OpenAI `gpt-5.5`가 핵심 한 문장, 본문 구절, 요약 3줄, 이번 주 적용, 월~토 확정형 고백과 실천, 검토할 부분을 만듭니다.
 4. **성경 본문 대조** — 카드의 장절을 해석해 holybible.or.kr의 개역한글 공식 본문으로 인용과 짧은 말씀을 바로잡습니다. 없는 장절은 '검토할 부분'(화면에는 표시하지 않고 카드 데이터에만 저장)에 올립니다.
 5. **폰에 표시** — 안드로이드 앱이 우리 교회 카드를 받아 저장하고, 홈 화면 위젯이 그날 요일의 고백을 보여줍니다. 자정이 지나면 다음 요일로 바뀝니다.
@@ -77,6 +80,7 @@ flowchart LR
 | `core/` | 공통 로직: 카드 형식(`WordCard`), 프롬프트(`CardPrompt`), 받아쓰기(`Transcriber`), 카드 생성(`CardGenerator`), 장절 해석(`BibleReference`), 성경 본문(`BibleText`), 본문 대조(`ScriptureVerifier`) |
 | `web/` | Spring Boot 서버: 웹 화면, 앱 API, 교회 신청·승인과 채널 감시, APK 내려받기 |
 | `android/` | 안드로이드 앱과 홈 화면 위젯 (별도 Gradle 프로젝트) → [android/README.md](android/README.md) |
+| `ios/` | 아이폰 앱과 WidgetKit 위젯 (출시 전) → [ios/README.md](ios/README.md) |
 | `validation/` | 명령줄 검증 도구와 샘플 → [validation/README.md](validation/README.md) |
 
 ## 준비
@@ -100,17 +104,15 @@ mkdir -p ~/.cache/whisper.cpp && curl -L -o ~/.cache/whisper.cpp/ggml-large-v3-t
 그다음 `.env`에 `REMA_TRANSCRIBE_ENGINE=LOCAL`을 넣고 서버를 다시 시작합니다. 기본값은 `OPENAI`입니다.
 성경 고유명사는 힌트 문장(`Transcriber.LOCAL_PROMPT`)으로 대부분 맞지만, 빨리 말한 책 이름("마태복음"→"마태문", "디모데전서"→"디동연서")은 틀릴 수 있습니다 → [docs/트러블슈팅.md](docs/트러블슈팅.md) 8번.
 
-## 서버 실행
+## 서버 실행 (개발용)
 
 ```bash
 ./gradlew :web:bootRun
 ```
 
 - 이 Mac에서는 http://localhost:8080
-- 어디서든: https://rema.sarl (Cloudflare Tunnel로 이 Mac 서버에 연결 → [docs/집_서버_공개하기.md](docs/집_서버_공개하기.md))
-- 카드가 완성될 때마다 공개 화면을 `web/data/site/`로 내보내고 Cloudflare Pages에 올립니다. 손으로 올리기: `scripts/publish-site.sh` → [docs/정적_사이트_배포.md](docs/정적_사이트_배포.md). Pages로 주소를 옮긴 뒤에는 관리자 화면을 https://admin.rema.sarl 로 엽니다.
-
-서버가 켜져 있는 동안에만 새 설교를 자동으로 처리합니다. Mac이 잠자기에 들어가지 않게 해 두세요.
+- 운영 서버: https://rema.sarl (AWS, Cloudflare Tunnel). main에 `web/`·`core/`를 푸시하면 [deploy.yml](.github/workflows/deploy.yml)이 테스트하고 배포합니다.
+- 유튜브 음성 전달: 집 Mac에서 `scripts/install-youtube-launchd.sh`로 한 번 등록하면 주일 매시 정각에 음성을 기다리는 설교를 찾아 올립니다. Mac이 잠들어 있었다면 깨어날 때 한 번 돕니다.
 
 ## 처음 한 번 설정
 

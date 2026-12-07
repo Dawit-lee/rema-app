@@ -4,7 +4,6 @@
 <body>
 <main class="page onboard">
     <section class="onboard-hero">
-        <img class="onboard-art" th:src="@{/illustration.svg}" alt="" width="160" height="120">
         <h1 class="onboard-title">주일 설교를<br>한 주의 말씀으로</h1>
         <p class="onboard-lead">우리 교회 유튜브 주소만 넣으면<br>매일 아침 홈 화면에서 이번 주 말씀을 만나요.</p>
     </section>
@@ -32,10 +31,33 @@
         <a class="quiet-link" href="/" data-church-back hidden>바꾸지 않고 돌아가기</a>
     </form>
 
-    <ol class="flow" aria-label="이렇게 진행돼요">
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>주소 붙여넣기</li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>교회 확인</li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2zM12 6.5v13"/></svg>매주 말씀 받기</li>
+    <!-- 받게 될 카드의 예시 (고정 문구) -->
+    <section class="sample theme-sprout" aria-label="말씀 카드 예시">
+        <span class="sample-tag">예시</span>
+        <div class="theme-band">
+            <img th:src="@{/themes/sprout.svg}" alt="" width="120" height="86">
+        </div>
+        <div class="word">
+            <p class="word-label">이번 주 말씀</p>
+            <p class="key-sentence">주님이 나의 목자이시니<br>나는 부족함이 없어요</p>
+            <p class="reference">시편 23:1</p>
+            <p class="verse">여호와는 나의 목자시니 내가 부족함이 없으리로다</p>
+        </div>
+    </section>
+
+    <ol class="how" aria-label="이렇게 받아요">
+        <li>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+            <p><b>유튜브 주소 넣기</b><span>우리 교회 채널이나 설교 영상 주소면 돼요.</span></p>
+        </li>
+        <li>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>
+            <p><b>카드 만들기</b><span>주일 설교가 올라오면 말씀 카드가 만들어져요.</span></p>
+        </li>
+        <li>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15h8M8 11h5"/></svg>
+            <p><b>홈 화면에서 보기</b><span>위젯과 아침 알림으로 매일 만나요.</span></p>
+        </li>
     </ol>
 </main>
 <script>

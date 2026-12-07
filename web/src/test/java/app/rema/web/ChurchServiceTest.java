@@ -24,11 +24,14 @@ class ChurchServiceTest {
     static final String EXAMPLE = "UC000000000000000example";
     static final String OTHER = "UC00000000000000000other";
 
-    /** 유튜브 대신: 주소에 "other"가 있으면 OTHER 채널, 아니면 EXAMPLE */
+    /** 유튜브 대신: 주소에 "other"가 있으면 OTHER 채널, 아니면 EXAMPLE. latest가 있으면 맨 위에 새 영상(true면 생중계 중) */
     static class FakeFeed extends YoutubeFeed {
+        Boolean latest;
+
         @Override
         public String resolveChannelId(String url) {
-            return url.contains("other") ? OTHER : EXAMPLE;
+            int i = url.indexOf("@new"); // @new1, @new2 …: 저마다 다른 새 교회
+            return url.contains("other") ? OTHER : i >= 0 ? "UC" + url.substring(i + 1) : EXAMPLE;
         }
 
         @Override
@@ -38,10 +41,15 @@ class ChurchServiceTest {
 
         @Override
         public Channel fetch(String channelId) {
-            return new Channel(channelId, channelId.equals(OTHER) ? "다른교회" : "예시교회", List.of(
+            List<Video> videos = new java.util.ArrayList<>();
+            if (latest != null) {
+                videos.add(new Video("aaaaaaaaaa4", "[다른교회] 생중계 설교 - 김 목사", "2026-11-16", latest));
+            }
+            videos.addAll(List.of(
                     new Video("aaaaaaaaaa3", "[다른교회] 새 설교 - 김 목사", "2026-11-09"),
                     new Video("aaaaaaaaaa2", "성가대 찬양", "2026-11-09"),
                     new Video("aaaaaaaaaa1", "[다른교회] 지난 설교 - 김 목사", "2026-11-02")));
+            return new Channel(channelId, channelId.equals(OTHER) ? "다른교회" : "예시교회", videos);
         }
     }
 
@@ -100,12 +108,25 @@ class ChurchServiceTest {
     void rejectsNonYoutubeAndTooManyRequests() throws Exception {
         ChurchService churches = service(5);
         assertThrows(ResponseStatusException.class, () -> churches.request("https://example.com/other", null, "ip"));
-        for (int i = 0; i < 5; i++) { // 주소가 틀린 신청은 세지 않는다
+        // 셀모임이 같은 와이파이로 이미 있는 교회를 신청: 5번 제한에 걸리지 않는다
+        churches.request("https://www.youtube.com/@other", null, "ip");
+        for (int i = 0; i < 20; i++) {
             churches.request("https://www.youtube.com/@other", null, "ip");
         }
+        // 새 교회 신청은 IP당 하루 5곳 (@other 포함)
+        for (int i = 1; i <= 4; i++) {
+            churches.request("https://www.youtube.com/@new" + i, null, "ip");
+        }
         ResponseStatusException tooMany = assertThrows(ResponseStatusException.class,
-                () -> churches.request("https://www.youtube.com/@other", null, "ip"));
+                () -> churches.request("https://www.youtube.com/@new5", null, "ip"));
         assertEquals(429, tooMany.getStatusCode().value());
+        churches.request("https://www.youtube.com/@new5", null, "other-ip");
+        // 모든 시도는 하루 100번까지
+        for (int i = 26; i < ChurchService.ATTEMPTS_PER_DAY; i++) {
+            churches.request("https://www.youtube.com/@other", null, "ip");
+        }
+        assertEquals(429, assertThrows(ResponseStatusException.class,
+                () -> churches.request("https://www.youtube.com/@other", null, "ip")).getStatusCode().value());
     }
 
     @Test
@@ -158,6 +179,24 @@ class ChurchServiceTest {
         assertTrue(church.seenVideoIds.isEmpty());
         assertEquals(Church.Status.REQUESTED, church.status);
         verify(sermons, never()).submit(any(), any(), any(), any());
+    }
+
+    @Test
+    void liveVideoWaitsUntilBroadcastEnds() throws Exception {
+        FakeFeed feed = new FakeFeed();
+        ChurchService churches = new ChurchService(feed, sermons, new SermonStore(data.toString()), data.toString(), 5, 5, 100);
+        churches.request("https://youtube.com/@other", null, "ip");
+        churches.decide(OTHER, "approve", null, null); // 지난 영상 3편은 승인 때 확인함
+
+        String title = "유튜브 · [다른교회] 생중계 설교 - 김 목사";
+        feed.latest = true;
+        churches.check(OTHER);
+        assertTrue(!churches.find(OTHER).orElseThrow().seenVideoIds.contains("aaaaaaaaaa4"), "생중계 중에는 확인한 것으로 두지 않는다");
+        verify(sermons, never()).submit(any(), any(), eq(title), any());
+
+        feed.latest = false; // 방송이 끝나 일반 영상이 됨
+        churches.check(OTHER);
+        verify(sermons, times(1)).submit(any(), any(), eq(title), eq(OTHER));
     }
 
     @Test

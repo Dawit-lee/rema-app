@@ -113,33 +113,44 @@
     </script>
 </header>
 
-<!-- 말씀 카드 본문. sermon(완료된 설교)이 필요. 오늘 요일은 today-script가 폰 시계로 골라 보여준다 -->
-<div th:fragment="card(sermon)" th:with="card=${sermon.card()}">
-    <section class="word">
-        <h1 class="key-sentence" th:text="${card.keySentence()}">예수님만이 유일한 길이십니다</h1>
-        <p class="reference" th:unless="${card.scriptureReferences().isEmpty()}"
-           th:text="'— ' + ${card.scriptureReferences()[0]}">— 요한복음 14:6</p>
-        <p class="key-verse" th:unless="${#strings.isEmpty(card.keyVerse())}" th:text="${card.keyVerse()}">내가 곧 길이요 진리요 생명이니</p>
-        <p class="sermon-title" th:text="'이번 주 말씀 · ' + ${card.sermonTitle()}">이번 주 말씀 · 왜 한 길인가</p>
-    </section>
-
+<!-- 말씀 카드 본문. sermon(완료된 설교)이 필요. 오늘 요일은 today-script가 폰 시계로 골라 보여준다.
+     home=true(홈 오늘 탭): 매일 바뀌는 오늘 고백·아멘을 맨 위에, 요일 칩으로 다른 날을 미리 본다. false(설교 상세): 한 주 묵상 목록만 -->
+<div th:fragment="card(sermon, home)" th:with="card=${sermon.card()}">
+    <th:block th:if="${home}">
+    <div class="days" role="group" aria-label="요일별 묵상">
+        <button class="day-chip" type="button" th:each="m, it : ${card.dailyMeditations()}" th:data-day-chip="${it.index}"
+                th:aria-label="${m.day()} + '요일 묵상'" aria-pressed="false"><span th:text="${m.day()}">월</span><small class="chip-date" data-chip-date></small></button>
+    </div>
     <section class="today" th:each="m, it : ${card.dailyMeditations()}" th:data-day="${it.index}" hidden>
         <h2 class="today-heading" th:text="${m.day()} + '요일 묵상'">월요일 묵상</h2>
         <p class="confession" th:text="${m.confession()}">고백</p>
-        <p class="action"><span class="tag">오늘의 실천</span> <span th:text="${m.action()}">실천</span></p>
+        <p class="action"><span class="tag">오늘의 실천</span><span th:text="${m.action()}">실천</span></p>
     </section>
     <section class="today sunday" data-day="-1" hidden>
         <h2 class="today-heading">주일</h2>
         <p class="confession">이번 주 설교가 올라오면 새 한 주의 말씀이 시작됩니다.</p>
         <a class="button" th:href="@{/new}" data-admin>오늘 설교 등록하기</a>
     </section>
-    <!-- 오늘 아멘. 0.7 이상 레마 앱의 홈에서만 보인다 (home.html이 RemaApp.toggleAmen을 확인해 연다). 위젯 하트와 같은 아멘이다 -->
+    <!-- 오늘 아멘. 0.7 이상 레마 앱의 홈에서만 보인다 (home.html이 RemaApp.toggleAmen을 확인해 연다). 위젯의 기도손과 같은 아멘이다 -->
     <section class="amen" data-amen hidden>
         <button class="amen-button" type="button" data-amen-toggle aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5,3c-1.74,0 -3.41,0.81 -4.5,2.09C10.91,3.81 9.24,3 7.5,3 4.42,3 2,5.42 2,8.5c0,3.78 3.4,6.86 8.55,11.54L12,21.35l1.45,-1.32C18.6,15.36 22,12.28 22,8.5 22,5.42 19.58,3 16.5,3z"/></svg>
+            <!-- 기도손. 안드로이드 ic_pray_*.xml, iOS PrayingHandsView와 같은 그림 -->
+            <svg th:fragment="pray" class="pray" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6c-1.1 0-1.8.8-2 1.8L9 9.4 7.3 11.1a2.4 2.4 0 0 0-.5 2.7L4 18.6l2.9 2.8 5.1-5.6zM12 2.6c1.1 0 1.8.8 2 1.8l1 5 1.7 1.7a2.4 2.4 0 0 1 .5 2.7l2.8 4.8-2.9 2.8-5.1-5.6z"/><path class="pray-line" d="M12 3v12.6M9 9.4c.3 1.3.9 2.4 1.9 3.4M15 9.4c-.3 1.3-.9 2.4-1.9 3.4"/></svg>
             <span>아멘</span>
         </button>
         <p class="amen-count" data-amen-count></p>
+    </section>
+    </th:block>
+
+    <section class="word">
+        <p class="word-label">이번 주 말씀</p>
+        <h1 class="key-sentence" th:text="${card.keySentence()}">예수님만이 유일한 길이십니다</h1>
+        <!-- 본문 장절과 말씀을 한 줄로. 설교 제목은 그 말씀과 다를 때만 (같은 말이 두 번 보이지 않게) -->
+        <th:block th:with="ref=${card.scriptureReferences().isEmpty()} ? '' : ${card.scriptureReferences()[0]}, verse=${card.keyVerse()}">
+        <p class="reference" th:unless="${#strings.isEmpty(ref) and #strings.isEmpty(verse)}"
+           th:text="${#strings.isEmpty(ref)} ? ${verse} : (${#strings.isEmpty(verse)} ? ${ref} : ${ref} + ' · ' + ${verse})">요한복음 14:6 · 내가 곧 길이요 진리요 생명이니</p>
+        </th:block>
+        <p class="sermon-title" th:unless="${#strings.equals(card.sermonTitle(), card.keyVerse())}" th:text="'설교 · ' + ${card.sermonTitle()}">설교 · 왜 한 길인가</p>
     </section>
 
     <section class="block">
@@ -181,13 +192,34 @@
 <!-- 오늘 날짜·요일을 폰 시계로 계산해 [data-today-label]을 채우고, 오늘 것([data-day])만 보이게 한다.
      정적 사이트(Cloudflare Pages)에서도 자정이 지나면 맞게 바뀌도록 서버가 아닌 페이지에서 계산한다 -->
 <script th:fragment="today-script">
+    var remaToday = '-1';
     function remaShowDay(now) {
         var d = now.getDay(), i = String(d === 0 ? -1 : d - 1); // 월~토 0~5, 주일 -1
+        remaToday = i;
         var label = document.querySelector('[data-today-label]');
         if (label) label.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + '일월화수목금토'.charAt(d) + '요일';
         Array.prototype.forEach.call(document.querySelectorAll('[data-day]'), function (el) { el.hidden = el.getAttribute('data-day') !== i; });
         Array.prototype.forEach.call(document.querySelectorAll('[data-week-day]'), function (el) { el.classList.toggle('is-today', el.getAttribute('data-week-day') === i); });
+        // 칩 아래 날짜: 이번 주 월요일부터(주일에는 다가오는 월요일부터) 폰 시계로 센다
+        var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (d === 0 ? 1 : 1 - d));
+        Array.prototype.forEach.call(document.querySelectorAll('[data-chip-date]'), function (el) {
+            var day = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + Number(el.parentNode.getAttribute('data-day-chip')));
+            el.textContent = (day.getMonth() + 1) + '.' + day.getDate();
+        });
+        remaPickDay(i);
     }
+    // 요일 칩: 고른 요일의 묵상만 보인다. 아멘은 오늘 것이라 다른 요일을 볼 때는 감춘다
+    function remaPickDay(i) {
+        Array.prototype.forEach.call(document.querySelectorAll('.today[data-day]'), function (el) { el.hidden = el.getAttribute('data-day') !== i; });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-day-chip]'), function (b) {
+            b.setAttribute('aria-pressed', String(b.getAttribute('data-day-chip') === i));
+            b.classList.toggle('is-today', b.getAttribute('data-day-chip') === remaToday);
+        });
+        document.documentElement.classList.toggle('is-other-day', i !== remaToday);
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-day-chip]'), function (b) {
+        b.addEventListener('click', function () { remaPickDay(b.getAttribute('data-day-chip')); });
+    });
     remaShowDay(new Date());
 </script>
 

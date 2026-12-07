@@ -1,0 +1,67 @@
+name: 서버 자동 배포
+
+# main에 서버 코드가 올라오면 테스트 → 빌드 → AWS 서버에 배포한다. Mac이 없어도 된다.
+# 손으로 돌리기: GitHub → Actions → 서버 자동 배포 → Run workflow
+# 공개본이라 푸시해도 돌지 않게 손으로 실행만 남겼다. 실제 저장소는 main의 web/**·core/** 푸시 때 돈다
+on:
+  workflow_dispatch:
+
+# 배포가 겹치지 않게 하나씩. 진행 중인 배포는 끊지 않는다
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: 테스트 후 AWS에 배포
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      # 테스트가 실패하면 배포하지 않는다
+      - run: ./gradlew test :web:bootJar
+
+      - name: 서버 접속 준비
+        env:
+          SSH_KEY: ${{ secrets.REMA_DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.REMA_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # 서버 22번은 평소 집 IP만 열려 있다. 이 실행기 IP만 배포 동안 열고 끝나면 닫는다
+      - name: 22번 잠깐 열기
+        id: open
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.REMA_AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.REMA_AWS_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: ap-southeast-2
+          SG: ${{ secrets.REMA_AWS_SECURITY_GROUP }}
+        run: |
+          IP=$(curl -fsS https://checkip.amazonaws.com)
+          echo "ip=$IP" >> "$GITHUB_OUTPUT"
+          aws ec2 authorize-security-group-ingress --group-id "$SG" --protocol tcp --port 22 --cidr "$IP/32"
+
+      - name: 올리고 바꾸기
+        env:
+          HOST: ${{ secrets.REMA_DEPLOY_HOST }}
+        run: |
+          DEST=/home/ubuntu/rema/web/build/libs
+          scp -i ~/.ssh/deploy_key web/build/libs/web.jar "ubuntu@$HOST:$DEST/web.jar.new"
+          scp -i ~/.ssh/deploy_key scripts/deploy-on-server.sh "ubuntu@$HOST:$DEST/deploy-on-server.sh"
+          ssh -i ~/.ssh/deploy_key "ubuntu@$HOST" "sh $DEST/deploy-on-server.sh"
+
+      - name: 22번 다시 닫기
+        if: always() && steps.open.outputs.ip != ''
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.REMA_AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.REMA_AWS_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: ap-southeast-2
+          SG: ${{ secrets.REMA_AWS_SECURITY_GROUP }}
+        run: aws ec2 revoke-security-group-ingress --group-id "$SG" --protocol tcp --port 22 --cidr "${{ steps.open.outputs.ip }}/32"

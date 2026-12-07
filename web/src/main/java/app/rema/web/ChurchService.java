@@ -63,12 +63,13 @@ public class ChurchService {
 
     // shortcut: 신청 횟수 제한은 메모리에만 둔다(서버를 다시 켜면 초기화), 남용이 실제로 보이면 파일로
     private LocalDate countingDay;
-    private final Map<String, Integer> requestsByClient = new HashMap<>();
+    private final Map<String, Integer> attemptsByClient = new HashMap<>();
+    private final Map<String, Integer> newChurchesByClient = new HashMap<>();
     private final Set<String> countedRequests = new HashSet<>();
 
     public ChurchService(YoutubeFeed feed, SermonService sermons, SermonStore store,
                          @Value("${rema.data-dir}") String dataDir,
-                         @Value("${rema.church-limit:5}") int activeLimit,
+                         @Value("${rema.church-limit:10}") int activeLimit,
                          @Value("${rema.church-requests-per-day:5}") int perClientDaily,
                          @Value("${rema.church-pending-limit:100}") int pendingLimit) throws IOException {
         this.feed = feed;
@@ -153,54 +154,74 @@ public class ChurchService {
         return churches.values().stream().filter(c -> c.status == Status.APPROVED).count();
     }
 
+    /** 같은 IP(교회·셀모임 와이파이)에서 하루에 해 볼 수 있는 신청 수. 이미 있는 교회 신청도 센다 */
+    static final int ATTEMPTS_PER_DAY = 100;
+
     /**
      * 교인이 넣은 교회 유튜브 주소(채널·영상 모두)로 신청한다. 이미 있는 교회면 신청 수만 늘린다.
+     * 같은 IP의 새 교회 신청은 하루 perClientDaily번, 모든 시도는 하루 {@link #ATTEMPTS_PER_DAY}번까지.
+     * 유튜브 조회는 잠금 밖에서 해 다른 신청을 붙잡지 않는다.
      *
      * @param client 신청한 사람을 구분하는 값(IP). 횟수 제한에만 쓰고 저장하지 않는다
      */
-    public synchronized Church request(String url, String contact, String client) throws IOException, InterruptedException {
+    public Church request(String url, String contact, String client) throws IOException, InterruptedException {
         String address = url == null ? "" : url.strip();
         if (address.length() > 300 || !address.matches(YOUTUBE_URL)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "유튜브 주소(https://www.youtube.com/... 또는 https://youtu.be/...)를 넣어 주세요.");
         }
+        count(attemptsByClient, client, ATTEMPTS_PER_DAY);
+
+        String id = feed.resolveChannelId(address);
+        Church fresh = null;
+        if (find(id).isEmpty()) {
+            synchronized (this) {
+                long pending = churches.values().stream().filter(c -> c.status == Status.REQUESTED).count();
+                if (pending >= pendingLimit) {
+                    throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "지금은 신청이 많이 밀려 있어요. 며칠 뒤에 다시 해 주세요.");
+                }
+                count(newChurchesByClient, client, perClientDaily);
+            }
+            YoutubeFeed.Channel channel = feed.fetch(id);
+            fresh = new Church();
+            fresh.id = id;
+            fresh.url = address;
+            fresh.name = channel.name();
+            fresh.subscribers = feed.subscribers(id);
+            fresh.requestedAt = now();
+            fresh.recentTitles = channel.videos().stream().limit(5).map(YoutubeFeed.Video::title).toList();
+        }
+        synchronized (this) {
+            Church church = churches.get(id);
+            if (church == null) { // 유튜브를 읽는 사이 같은 교회가 먼저 들어왔으면 그쪽에 더한다
+                church = fresh;
+                log.info("새 교회 신청: {} ({})", church.name, id);
+            }
+            if (countedRequests.add(client + "|" + id)) {
+                church.requestCount++;
+            }
+            boolean undecided = church.status == Status.REQUESTED || church.status == Status.HELD;
+            if (undecided && contact != null && !contact.isBlank()) {
+                String c = contact.strip();
+                church.contact = c.length() > 200 ? c.substring(0, 200) : c;
+            }
+            save(church);
+            return church;
+        }
+    }
+
+    /** 오늘 이 IP의 횟수를 하나 늘리고, 넘으면 429. 날이 바뀌면(한국 시간) 모든 횟수를 비운다 */
+    private synchronized void count(Map<String, Integer> counts, String client, int limit) {
         LocalDate today = LocalDate.now(SermonService.SEOUL);
         if (!today.equals(countingDay)) {
             countingDay = today;
-            requestsByClient.clear();
+            attemptsByClient.clear();
+            newChurchesByClient.clear();
             countedRequests.clear();
         }
-        if (requestsByClient.merge(client, 1, Integer::sum) > perClientDaily) {
+        if (counts.merge(client, 1, Integer::sum) > limit) {
             throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "오늘은 신청을 너무 많이 하셨어요. 내일 다시 해 주세요.");
         }
-
-        String id = feed.resolveChannelId(address);
-        Church church = churches.get(id);
-        if (church == null) {
-            long pending = churches.values().stream().filter(c -> c.status == Status.REQUESTED).count();
-            if (pending >= pendingLimit) {
-                throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "지금은 신청이 많이 밀려 있어요. 며칠 뒤에 다시 해 주세요.");
-            }
-            YoutubeFeed.Channel channel = feed.fetch(id);
-            church = new Church();
-            church.id = id;
-            church.url = address;
-            church.name = channel.name();
-            church.subscribers = feed.subscribers(id);
-            church.requestedAt = now();
-            church.recentTitles = channel.videos().stream().limit(5).map(YoutubeFeed.Video::title).toList();
-            log.info("새 교회 신청: {} ({})", church.name, id);
-        }
-        if (countedRequests.add(client + "|" + id)) {
-            church.requestCount++;
-        }
-        boolean undecided = church.status == Status.REQUESTED || church.status == Status.HELD;
-        if (undecided && contact != null && !contact.isBlank()) {
-            String c = contact.strip();
-            church.contact = c.length() > 200 ? c.substring(0, 200) : c;
-        }
-        save(church);
-        return church;
     }
 
     /** 관리자 결정. action: approve, hold, reject, stop, keyword(구분 단어만 저장) */
@@ -268,6 +289,9 @@ public class ChurchService {
         boolean started = false;
         try {
             for (YoutubeFeed.Video video : feed.fetch(church.id).videos()) {
+                if (video.live()) {
+                    continue; // 확인한 것으로 두지 않아 방송이 끝난 뒤 check가 다시 본다
+                }
                 church.seenVideoIds.add(video.videoId());
                 String result;
                 if (!isSermon(church.keyword, video.title())) {
@@ -352,6 +376,10 @@ public class ChurchService {
         try {
             boolean started = false; // 한 번 확인에 카드는 가장 최근 설교 한 편만 (밀린 설교로 비용이 몰리지 않게)
             for (YoutubeFeed.Video video : feed.fetch(church.id).videos()) {
+                if (video.live()) {
+                    log.info("{} 생중계 중인 영상 {}은 끝난 뒤에 봅니다", church.name, video.videoId());
+                    continue; // 확인한 것으로 두지 않아 다음 확인(매시) 때 다시 본다
+                }
                 if (!church.seenVideoIds.add(video.videoId())) {
                     continue;
                 }

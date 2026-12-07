@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 18 120 86" role="img" aria-label="펼친 성경과 사순 십자가">
+<!-- 테마 그림 (Theme.java). 바탕 띠 색은 rema.css가 칠한다 -->
+<style>.f1{fill:#7A6670}.f2{fill:#B8ADB2}.f3{fill:#F3EDE6}.s1{stroke:#7A6670}.s2{stroke:#B8ADB2}.pg{fill:#FFFFFF;stroke:#C9B8A6}.tl{stroke:#E3D8CC}.ol{stroke:#C9B8A6;stroke-width:1}@media (prefers-color-scheme: dark){.f1{fill:#A8959F}.f2{fill:#4A4448}.f3{fill:#423C3E}.s1{stroke:#A8959F}.s2{stroke:#4A4448}.pg{fill:#E9E4DD;stroke:#8C7F72}.tl{stroke:#C9BFB4}.ol{stroke:#8C7F72;stroke-width:1}}</style>
+<circle class="f3" cx="80" cy="40" r="21"/><rect class="f1" x="77" y="24" width="6" height="45" rx="1"/><rect class="f1" x="65" y="35" width="30" height="6" rx="1"/><path class="pg" d="M80,70 C68,63 52,62 38,66 L38,96 C52,92 68,93 80,100 Z" stroke-width="1.5"/><path class="pg" d="M80,70 C92,63 108,62 122,66 L122,96 C108,92 92,93 80,100 Z" stroke-width="1.5"/><path class="tl" d="M46,74 L70,72 M46,81 L70,79 M46,88 L64,86 M90,72 L114,74 M90,79 L114,81 M96,86 L114,88" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+</svg>

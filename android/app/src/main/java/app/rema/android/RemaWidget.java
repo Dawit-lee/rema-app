@@ -17,7 +17,7 @@ import java.time.ZoneId;
 import java.util.Map;
 
 /**
- * 홈 화면 위젯. 말풍선(오늘의 묵상 질문) · 일러스트 · 이번 주 핵심 문장 · 본문과 요일 · 아멘 하트.
+ * 홈 화면 위젯. 말풍선(오늘의 고백) · 일러스트 · 이번 주 핵심 문장 · 본문과 요일 · 기도손 아멘 버튼.
  * 30분마다(시스템 최소 주기) 그리고 자정 직후에 새로 그린다.
  */
 public class RemaWidget extends AppWidgetProvider {
@@ -95,44 +95,45 @@ public class RemaWidget extends AppWidgetProvider {
     /** 저장된 카드로 주어진 레이아웃의 위젯 화면을 만든다. 레이아웃에 없는 칸은 RemoteViews가 건너뛴다. */
     static RemoteViews build(Context context, int layout) {
         RemoteViews views = new RemoteViews(context.getPackageName(), layout);
+        boolean small = layout == R.layout.widget_rema_small;
+        int button = small ? R.id.amen_icon : R.id.amen; // 작은 위젯은 글자 없이 기도손만
         WordStore store = new WordStore(context);
         WordStore.Today today = store.today();
         if (today == null) {
             views.setTextViewText(R.id.bubble, "앱을 열어 레마 서버에 연결해 주세요");
             views.setTextViewText(R.id.title, "이번 주 말씀");
             views.setTextViewText(R.id.subtitle, "아직 받은 말씀이 없어요");
-            views.setViewVisibility(R.id.verse, View.GONE);
-            views.setViewVisibility(R.id.heart, View.GONE);
+            views.setTextViewText(R.id.day, "레마");
+            views.setViewVisibility(button, View.GONE);
             views.setViewVisibility(R.id.amens, View.GONE);
         } else {
             views.setTextViewText(R.id.bubble, today.bubble());
             views.setTextViewText(R.id.title, today.keySentence());
-            views.setTextViewText(R.id.subtitle, today.subtitle());
-            views.setTextViewText(R.id.verse, today.verse());
-            views.setViewVisibility(R.id.verse, today.verse().isEmpty() ? View.GONE : View.VISIBLE);
-            views.setViewVisibility(R.id.heart, View.VISIBLE);
-            views.setImageViewResource(R.id.heart, today.amen() ? R.drawable.ic_heart_filled : R.drawable.ic_heart_outline);
-            // 오늘 우리 교회 아멘 수. 큰 위젯은 문장, 작은·가로 위젯은 하트 옆 숫자. 아직 못 받았으면 숨김
-            int known = store.amenCount();
-            int amens = known < 0 ? -1 : Math.max(known, today.amen() ? 1 : 0); // 못 올라간 내 아멘도 센다
+            // 작은 위젯은 요일을 위 줄에 따로 두고, 아래 줄은 줄임 장절만 (숫자가 잘리지 않게)
+            views.setTextViewText(R.id.day, today.dayLabel());
+            views.setTextViewText(R.id.subtitle, small ? today.shortReference() : today.subtitle());
+            // 오늘 우리 교회 아멘 수. 큰 위젯은 버튼 글자 안에, 작은 위젯은 기도손 옆 숫자로. 가로 위젯은 제목 자리를 지키려고 뺀다
+            int amens = Math.max(store.amenCount(), today.amen() ? 1 : 0); // 못 올라간 내 아멘도 센다
             boolean large = layout == R.layout.widget_rema;
-            views.setTextViewText(R.id.amens, large ? amenSentence(amens) : String.valueOf(amens));
-            views.setViewVisibility(R.id.amens, amens < 0 || (!large && amens == 0) ? View.GONE : View.VISIBLE);
-            views.setContentDescription(R.id.heart, (today.amen() ? "오늘 아멘 취소" : "오늘 아멘")
-                    + (amens > 0 ? ", " + amenSentence(amens) : ""));
+            views.setViewVisibility(button, View.VISIBLE);
+            views.setImageViewResource(R.id.amen_icon, today.amen() ? R.drawable.ic_pray_filled : R.drawable.ic_pray_outline);
+            views.setTextViewText(R.id.amens, small ? String.valueOf(amens)
+                    : large && amens > 0 ? "아멘 · 오늘 " + amens + "명" : "아멘");
+            views.setViewVisibility(R.id.amens, small && amens <= 0 ? View.GONE : View.VISIBLE);
+            if (!small) {
+                views.setInt(R.id.amen, "setBackgroundResource", today.amen() ? R.drawable.amen_on : R.drawable.amen_off);
+            }
+            views.setContentDescription(button, (today.amen() ? "오늘 아멘 취소" : "오늘 아멘")
+                    + (amens > 0 ? ", 오늘 우리 교회 " + amens + "명이 아멘했어요" : ""));
         }
 
         Intent open = new Intent(context, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         views.setOnClickPendingIntent(R.id.widget_root,
                 PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_IMMUTABLE));
         Intent amen = new Intent(context, RemaWidget.class).setAction(ACTION_AMEN);
-        views.setOnClickPendingIntent(R.id.heart,
+        views.setOnClickPendingIntent(button,
                 PendingIntent.getBroadcast(context, 1, amen, PendingIntent.FLAG_IMMUTABLE));
         return views;
-    }
-
-    static String amenSentence(int amens) {
-        return amens > 0 ? "오늘 우리 교회 " + amens + "명이 아멘했어요" : "오늘 우리 교회 첫 아멘을 남겨 주세요";
     }
 
     /** 요일이 바뀌면 바로 오늘의 묵상으로 바뀌도록 자정 1분 뒤에 새로 그린다. */

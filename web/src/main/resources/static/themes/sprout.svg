@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 18 120 86" role="img" aria-label="펼친 성경과 새싹">
+<!-- 테마 그림 (Theme.java). 바탕 띠 색은 rema.css가 칠한다 -->
+<style>.f1{fill:#5E9A5D}.f2{fill:#9FCC98}.f3{fill:#FFF4D6}.s1{stroke:#5E9A5D}.s2{stroke:#9FCC98}.pg{fill:#FFFFFF;stroke:#C9B8A6}.tl{stroke:#E3D8CC}.ol{stroke:#C9B8A6;stroke-width:1}@media (prefers-color-scheme: dark){.f1{fill:#8DBF8B}.f2{fill:#A7D3A1}.f3{fill:#5C5236}.s1{stroke:#8DBF8B}.s2{stroke:#A7D3A1}.pg{fill:#E9E4DD;stroke:#8C7F72}.tl{stroke:#C9BFB4}.ol{stroke:#8C7F72;stroke-width:1}}</style>
+<circle class="f3" cx="80" cy="38" r="20"/><path class="s1" d="M80,70 L80,46" stroke-width="2.5" stroke-linecap="round"/><path class="f1" d="M80,56 C70,55 64,48 66,40 C74,41 80,48 80,56 Z"/><path class="f2" d="M80,50 C88,46 96,46 98,38 C90,35 82,40 80,50 Z"/><path class="pg" d="M80,70 C68,63 52,62 38,66 L38,96 C52,92 68,93 80,100 Z" stroke-width="1.5"/><path class="pg" d="M80,70 C92,63 108,62 122,66 L122,96 C108,92 92,93 80,100 Z" stroke-width="1.5"/><path class="tl" d="M46,74 L70,72 M46,81 L70,79 M46,88 L64,86 M90,72 L114,74 M90,79 L114,81 M96,86 L114,88" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+</svg>

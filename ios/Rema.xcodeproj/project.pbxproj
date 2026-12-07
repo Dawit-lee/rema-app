@@ -1,0 +1,449 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		100000010000000000000001 /* RemaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000010000000000000001 /* RemaApp.swift */; };
+		100000020000000000000001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000020000000000000001 /* ContentView.swift */; };
+		100000030000000000000001 /* WebBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000030000000000000001 /* WebBridge.swift */; };
+		100000040000000000000001 /* ReminderManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000040000000000000001 /* ReminderManager.swift */; };
+		100000050000000000000001 /* ChurchCheckManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000050000000000000001 /* ChurchCheckManager.swift */; };
+		100000060000000000000001 /* CardShareRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000060000000000000001 /* CardShareRenderer.swift */; };
+		100000070000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 200000070000000000000001 /* Assets.xcassets */; };
+		100000080000000000000001 /* RemaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 900000020000000000000001 /* RemaCore */; };
+		100000090000000000000001 /* RemaWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 200000200000000000000001 /* RemaWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		100000110000000000000001 /* RemaWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000110000000000000001 /* RemaWidgetBundle.swift */; };
+		100000120000000000000001 /* RemaWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000120000000000000001 /* RemaWidget.swift */; };
+		100000130000000000000001 /* ToggleAmenIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200000130000000000000001 /* ToggleAmenIntent.swift */; };
+		100000140000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 200000140000000000000001 /* Assets.xcassets */; };
+		100000150000000000000001 /* RemaCore in Frameworks */ = {isa = PBXBuildFile; productRef = 900000030000000000000001 /* RemaCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		300000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 800000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 600000020000000000000001;
+			remoteInfo = RemaWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		400000010000000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				100000090000000000000001 /* RemaWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		200000010000000000000001 /* RemaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemaApp.swift; sourceTree = "<group>"; };
+		200000020000000000000001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		200000030000000000000001 /* WebBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebBridge.swift; sourceTree = "<group>"; };
+		200000040000000000000001 /* ReminderManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderManager.swift; sourceTree = "<group>"; };
+		200000050000000000000001 /* ChurchCheckManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChurchCheckManager.swift; sourceTree = "<group>"; };
+		200000060000000000000001 /* CardShareRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardShareRenderer.swift; sourceTree = "<group>"; };
+		200000070000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		200000080000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		200000090000000000000001 /* Rema.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Rema.entitlements; sourceTree = "<group>"; };
+		200000110000000000000001 /* RemaWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemaWidgetBundle.swift; sourceTree = "<group>"; };
+		200000120000000000000001 /* RemaWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemaWidget.swift; sourceTree = "<group>"; };
+		200000130000000000000001 /* ToggleAmenIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToggleAmenIntent.swift; sourceTree = "<group>"; };
+		200000140000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		200000150000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		200000160000000000000001 /* RemaWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RemaWidget.entitlements; sourceTree = "<group>"; };
+		200000190000000000000001 /* Rema.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Rema.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		200000200000000000000001 /* RemaWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RemaWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		410000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000080000000000000001 /* RemaCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		410000020000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000150000000000000001 /* RemaCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		500000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				500000020000000000000001 /* Rema */,
+				500000030000000000000001 /* RemaWidget */,
+				500000040000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		500000020000000000000001 /* Rema */ = {
+			isa = PBXGroup;
+			children = (
+				200000010000000000000001 /* RemaApp.swift */,
+				200000020000000000000001 /* ContentView.swift */,
+				200000030000000000000001 /* WebBridge.swift */,
+				200000040000000000000001 /* ReminderManager.swift */,
+				200000050000000000000001 /* ChurchCheckManager.swift */,
+				200000060000000000000001 /* CardShareRenderer.swift */,
+				200000070000000000000001 /* Assets.xcassets */,
+				200000080000000000000001 /* Info.plist */,
+				200000090000000000000001 /* Rema.entitlements */,
+			);
+			path = Rema;
+			sourceTree = "<group>";
+		};
+		500000030000000000000001 /* RemaWidget */ = {
+			isa = PBXGroup;
+			children = (
+				200000110000000000000001 /* RemaWidgetBundle.swift */,
+				200000120000000000000001 /* RemaWidget.swift */,
+				200000130000000000000001 /* ToggleAmenIntent.swift */,
+				200000140000000000000001 /* Assets.xcassets */,
+				200000150000000000000001 /* Info.plist */,
+				200000160000000000000001 /* RemaWidget.entitlements */,
+			);
+			path = RemaWidget;
+			sourceTree = "<group>";
+		};
+		500000040000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				200000190000000000000001 /* Rema.app */,
+				200000200000000000000001 /* RemaWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		600000010000000000000001 /* Rema */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 700000020000000000000001 /* Build configuration list for PBXNativeTarget "Rema" */;
+			buildPhases = (
+				420000010000000000000001 /* Sources */,
+				410000010000000000000001 /* Frameworks */,
+				430000010000000000000001 /* Resources */,
+				400000010000000000000001 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				610000010000000000000001 /* PBXTargetDependency */,
+			);
+			name = Rema;
+			packageProductDependencies = (
+				900000020000000000000001 /* RemaCore */,
+			);
+			productName = Rema;
+			productReference = 200000190000000000000001 /* Rema.app */;
+			productType = "com.apple.product-type.application";
+		};
+		600000020000000000000001 /* RemaWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 700000030000000000000001 /* Build configuration list for PBXNativeTarget "RemaWidget" */;
+			buildPhases = (
+				420000020000000000000001 /* Sources */,
+				410000020000000000000001 /* Frameworks */,
+				430000020000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RemaWidget;
+			packageProductDependencies = (
+				900000030000000000000001 /* RemaCore */,
+			);
+			productName = RemaWidget;
+			productReference = 200000200000000000000001 /* RemaWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		800000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					600000010000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					600000020000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 700000010000000000000001 /* Build configuration list for PBXProject "Rema" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ko;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ko,
+				Base,
+			);
+			mainGroup = 500000010000000000000001;
+			packageReferences = (
+				900000010000000000000001 /* XCLocalSwiftPackageReference "RemaCore" */,
+			);
+			productRefGroup = 500000040000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				600000010000000000000001 /* Rema */,
+				600000020000000000000001 /* RemaWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		430000010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000070000000000000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		430000020000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000140000000000000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		420000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000010000000000000001 /* RemaApp.swift in Sources */,
+				100000020000000000000001 /* ContentView.swift in Sources */,
+				100000030000000000000001 /* WebBridge.swift in Sources */,
+				100000040000000000000001 /* ReminderManager.swift in Sources */,
+				100000050000000000000001 /* ChurchCheckManager.swift in Sources */,
+				100000060000000000000001 /* CardShareRenderer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		420000020000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000110000000000000001 /* RemaWidgetBundle.swift in Sources */,
+				100000120000000000000001 /* RemaWidget.swift in Sources */,
+				100000130000000000000001 /* ToggleAmenIntent.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		610000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 600000020000000000000001 /* RemaWidget */;
+			targetProxy = 300000010000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		710000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.7;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		710000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 0.7;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		710000030000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Rema/Rema.entitlements;
+				INFOPLIST_FILE = Rema/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.rema.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		710000040000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Rema/Rema.entitlements;
+				INFOPLIST_FILE = Rema/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.rema.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		710000050000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = RemaWidget/RemaWidget.entitlements;
+				INFOPLIST_FILE = RemaWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.rema.ios.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		710000060000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = RemaWidget/RemaWidget.entitlements;
+				INFOPLIST_FILE = RemaWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.rema.ios.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		700000010000000000000001 /* Build configuration list for PBXProject "Rema" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				710000010000000000000001 /* Debug */,
+				710000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		700000020000000000000001 /* Build configuration list for PBXNativeTarget "Rema" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				710000030000000000000001 /* Debug */,
+				710000040000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		700000030000000000000001 /* Build configuration list for PBXNativeTarget "RemaWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				710000050000000000000001 /* Debug */,
+				710000060000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		900000010000000000000001 /* XCLocalSwiftPackageReference "RemaCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = RemaCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		900000020000000000000001 /* RemaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 900000010000000000000001 /* XCLocalSwiftPackageReference "RemaCore" */;
+			productName = RemaCore;
+		};
+		900000030000000000000001 /* RemaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 900000010000000000000001 /* XCLocalSwiftPackageReference "RemaCore" */;
+			productName = RemaCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 800000010000000000000001 /* Project object */;
+}

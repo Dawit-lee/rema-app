@@ -57,4 +57,34 @@ class ScriptureTest {
         assertTrue(bible.quoteVerses("어딘가 3:16", "둘째 절 셋째 절").isEmpty());
         assertTrue(bible.quoteVerses("출애굽기 16:3-9", "셋째 절 넷째 절").isEmpty());
     }
+
+    @Test
+    void chapterOnlyReferenceDoesNotFillVerseOne(@TempDir Path cache) throws Exception {
+        // 다른교회 11/29: '신명기 21장'만 적혀 keyVerse가 21:1(피살한 시체)로 바뀌던 것
+        Files.createDirectories(cache.resolve("RHV"));
+        Files.write(cache.resolve("RHV/5-21.txt"), List.of("피살한 시체가 들에 엎드러진 것을", "둘째 절", "네가 나가서 적군과 싸울 때에"));
+        ScriptureVerifier verifier = new ScriptureVerifier(new BibleText(BibleText.Version.RHV, cache));
+
+        WordCard picked = verifier.verify(card("네가 나가서 적군과 사울 때")); // 받아쓰기 오타
+        assertEquals("네가 나가서 적군과 싸울 때", picked.keyVerse(), "그 장에 있는 말씀이면 공식 표기로");
+        assertEquals(List.of("신명기 21장"), picked.scriptureReferences());
+        assertEquals("", picked.scriptureQuote(), "장 전체를 인용하지 않는다");
+
+        WordCard other = verifier.verify(card("전혀 다른 문장입니다"));
+        assertEquals("전혀 다른 문장입니다", other.keyVerse(), "1절로 채우지 않는다");
+        assertTrue(other.uncertainPoints().stream().anyMatch(n -> n.contains("장까지만")), other.uncertainPoints().toString());
+    }
+
+    @Test
+    void videoTitleGoesIntoThePromptOnlyWhenGiven() {
+        String title = "[주일연합예배] 2026년 11월 29일 (주일) 예수의 신부가 되는 자격 신 21:10-14";
+        assertTrue(CardPrompt.userMessage("원문", CardPrompt.SourceKind.TRANSCRIPT, title)
+                .contains("<video-title>" + title + "</video-title>"));
+        assertTrue(!CardPrompt.userMessage("메모", CardPrompt.SourceKind.MEMO).contains("video-title"));
+        assertTrue(CardPrompt.SYSTEM.contains("<video-title>"));
+    }
+
+    private static WordCard card(String keyVerse) {
+        return new WordCard("제목", List.of("신명기 21장"), "", keyVerse, "", List.of(), "", List.of(), List.of());
+    }
 }

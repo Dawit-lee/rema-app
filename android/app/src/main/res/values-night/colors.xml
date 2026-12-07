@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="rema_accent">#D99A84</color>
+    <color name="rema_accent">#E3A58E</color>
     <color name="rema_paper">#1B1815</color>
-    <color name="rema_ink">#EEF0F1</color>
-    <color name="rema_ink_soft">#A9B1B5</color>
-    <color name="widget_card">#F0262B2E</color>
-    <color name="bubble">#FF3A4145</color>
-    <color name="heart_off">#8E999E</color>
-    <color name="heart_on">#F08A97</color>
-    <color name="illus_bg">#33474D</color>
+    <color name="rema_ink">#F1ECE5</color>
+    <color name="rema_ink_soft">#B5ABA0</color>
+    <color name="widget_card">#221E1A</color>
+    <color name="widget_wall">#3E3630</color>
+    <color name="bubble">#FF312A24</color>
+    <color name="amen_line">#4A4038</color>
+    <color name="illus_bg">#3A2F27</color>
     <color name="illus_light">#5C5236</color>
     <color name="illus_page">#E9E4DD</color>
     <color name="illus_page_line">#8C7F72</color>

@@ -4,14 +4,19 @@ import app.rema.core.BibleText;
 import app.rema.core.Transcriber;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -70,7 +75,11 @@ public class SermonController {
         model.addAttribute("contactEmail", contactEmail);
         model.addAttribute("current", current);
         addQuoteVerses(model, current);
-        model.addAttribute("sermons", store.of(churchId));
+        List<Sermon> sermons = store.of(churchId);
+        model.addAttribute("sermons", sermons);
+        // 기간별 테마: 이번 주 카드의 날짜로 화면 색·그림을, 지난 말씀은 주마다 그 주 그림을
+        model.addAttribute("theme", current == null ? Theme.SPROUT : Theme.of(current));
+        model.addAttribute("themes", sermons.stream().collect(Collectors.toMap(Sermon::id, Theme::of, (a, b) -> a)));
         return "home";
     }
 
@@ -137,11 +146,39 @@ public class SermonController {
         return "redirect:/sermons/" + id;
     }
 
+    /** 유튜브 음성을 받지 못해 멈춘 설교 (관리자, 집 Mac의 scripts/fetch-failed-youtube.sh가 씀) */
+    @GetMapping("/admin/youtube-failures")
+    @ResponseBody
+    public List<Map<String, String>> youtubeFailures() {
+        return service.awaitingAudio().stream().map(s -> Map.of(
+                "id", s.id(),
+                "url", "https://www.youtube.com/watch?v=" + s.videoId(),
+                "churchId", s.churchId() == null ? "" : s.churchId())).toList();
+    }
+
+    /** 위 설교에 음성 파일을 붙여 같은 설교로 처리를 잇는다. 없는 설교 404, 붙일 수 없는 설교 409 */
+    @PostMapping("/admin/sermons/{id}/audio")
+    @ResponseBody
+    public ResponseEntity<Map<String, String>> attachAudio(@PathVariable String id, @RequestParam MultipartFile file)
+            throws IOException {
+        if (store.find(id).isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "없는 설교입니다"));
+        }
+        if (file.isEmpty() || !Transcriber.isAudio(Path.of(String.valueOf(file.getOriginalFilename())))) {
+            return ResponseEntity.badRequest().body(Map.of("error", "녹음 파일(m4a, mp3, wav 등)을 올려 주세요"));
+        }
+        if (!service.resumeWithAudio(id, file)) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", "음성을 기다리는 설교가 아닙니다"));
+        }
+        return ResponseEntity.accepted().body(Map.of("id", id, "status", "QUEUED"));
+    }
+
     @GetMapping("/sermons/{id}")
     public String sermon(@PathVariable String id, Model model) {
         Sermon sermon = store.find(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         addBibleVersion(model);
         model.addAttribute("sermon", sermon);
+        model.addAttribute("theme", Theme.of(sermon));
         addQuoteVerses(model, sermon);
         model.addAttribute("steps", Sermon.Status.values());
         return "sermon";

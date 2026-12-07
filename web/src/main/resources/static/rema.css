@@ -1,16 +1,18 @@
 :root {
-    --paper: #f6f1e8;
-    --surface: #fffdf8;
-    --ink: #2a2520;
-    --ink-soft: #6b6157;
+    /* 색은 안드로이드 res/values/colors.xml, values-night/colors.xml(위젯)과 같은 값을 쓴다 */
+    --paper: #f7f2ea;
+    --surface: #ffffff;
+    --ink: #26221e;
+    --ink-soft: #625950;
     --line: #e4dccf;
-    --accent: #7a3b2e;
+    --accent: #8a3f2f;
     --accent-soft: #f1e4dc;
-    --today: #fbf3d9;
-    --widget: rgba(246, 249, 250, 0.94);
+    --today: #efe3d6;
+    --wall: #6e6258;
+    --widget: #f7f2ea;
     --widget-bubble: #ffffff;
-    --widget-ink: #2a2520;
-    --widget-ink-soft: #6f6862;
+    --widget-ink: #26221e;
+    --widget-ink-soft: #625950;
     --serif: "Noto Serif KR", "AppleMyungjo", serif;
     --sans: "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", sans-serif;
 }
@@ -18,17 +20,18 @@
 @media (prefers-color-scheme: dark) {
     :root {
         --paper: #1b1815;
-        --surface: #24201c;
-        --ink: #efe7dc;
-        --ink-soft: #a89c8f;
+        --surface: #262019;
+        --ink: #f1ece5;
+        --ink-soft: #b5aba0;
         --line: #3a342e;
-        --accent: #d99a84;
+        --accent: #e3a58e;
         --accent-soft: #3a2a24;
-        --today: #332c1d;
-        --widget: rgba(38, 43, 46, 0.94);
-        --widget-bubble: #3a4145;
-        --widget-ink: #eef0f1;
-        --widget-ink-soft: #a9b1b5;
+        --today: #3a2f27;
+        --wall: #3e3630;
+        --widget: #221e1a;
+        --widget-bubble: #312a24;
+        --widget-ink: #f1ece5;
+        --widget-ink-soft: #b5aba0;
     }
 }
 
@@ -111,33 +114,47 @@ a { color: var(--accent); }
     border-radius: 16px;
     background: var(--surface);
     border: 1px solid var(--line);
-    text-align: center;
 }
 
+.today ~ .word { margin-top: 16px; }
+
+/* 요일 칩: 고른 요일의 묵상을 본다. 오늘은 점으로 표시 */
+.days { display: flex; gap: 6px; margin: 0 0 12px; }
+.day-chip {
+    flex: 1;
+    min-height: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    font: 500 14px var(--sans);
+    cursor: pointer;
+}
+.day-chip.is-today { color: var(--ink); font-weight: 700; }
+.chip-date { font-size: 11px; font-weight: 500; opacity: .8; }
+.chip-date:empty { display: none; }
+.day-chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--paper); font-weight: 700; }
+.is-other-day [data-amen] { display: none !important; }
+
+.word-label { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--accent); }
 
 .key-sentence {
     margin: 0;
-    font-family: var(--serif);
-    font-size: clamp(24px, 6.5vw, 32px);
+    font-size: clamp(22px, 6vw, 28px);
     font-weight: 700;
     line-height: 1.4;
     word-break: keep-all;
 }
 
 .reference {
-    margin: 16px 0 0;
-    font-family: var(--serif);
-    font-size: 16px;
+    margin: 12px 0 0;
+    font-size: 14px;
     color: var(--ink-soft);
-}
-
-.key-verse {
-    margin: 6px 0 0;
-    font-family: var(--serif);
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    word-break: keep-all;
 }
 
 .sermon-title {
@@ -147,10 +164,10 @@ a { color: var(--accent); }
     font-size: 14px;
     color: var(--ink-soft);
 }
+.word .sermon-title { margin-top: 16px; padding-top: 12px; }
 
 /* 오늘의 묵상 */
 .today {
-    margin-top: 16px;
     padding: 20px 24px;
     border-radius: 16px;
     background: var(--today);
@@ -165,9 +182,8 @@ a { color: var(--accent); }
 
 .today .confession {
     margin: 0;
-    font-family: var(--serif);
-    font-size: 19px;
-    font-weight: 500;
+    font-size: 18px;
+    font-weight: 700;
     line-height: 1.55;
     word-break: keep-all;
 }
@@ -176,6 +192,7 @@ a { color: var(--accent); }
     margin: 14px 0 0;
     font-size: 15px;
 }
+.today .action .tag { display: block; width: fit-content; margin: 0 0 4px; padding: 0; background: none; color: var(--ink-soft); }
 
 .tag {
     display: inline-block;
@@ -271,7 +288,7 @@ blockquote::after { content: "”"; color: var(--accent); }
     justify-content: center;
     padding: 24px 16px;
     border-radius: 16px;
-    background: #7f9aa3;
+    background: var(--wall);
 }
 
 .widget {
@@ -283,7 +300,8 @@ blockquote::after { content: "”"; color: var(--accent); }
     color: var(--widget-ink);
 }
 
-.widget-bubble {
+/* .block p의 margin: 0보다 우선하도록 .widget을 앞에 붙인다 */
+.widget .widget-bubble {
     position: relative;
     width: fit-content;
     max-width: 92%;
@@ -320,34 +338,29 @@ blockquote::after { content: "”"; color: var(--accent); }
 .widget-foot { display: flex; align-items: flex-end; gap: 8px; }
 .widget-foot > div { flex: 1; min-width: 0; }
 
-.widget-key {
+.widget .widget-key {
     margin: 0;
-    font-family: var(--serif);
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 700;
     line-height: 1.4;
     word-break: keep-all;
 }
 
-.widget-ref { margin: 2px 0 0; font-size: 12px; color: var(--widget-ink-soft); }
-.widget-verse {
-    margin: 2px 0 0;
-    font-family: var(--serif);
-    font-size: 13px;
-    line-height: 1.45;
-    color: var(--widget-ink-soft);
-    word-break: keep-all;
-}
-.widget-heart { flex: none; width: 24px; height: 24px; margin: 0 4px 4px; fill: #9aa5aa; }
+.widget .widget-ref { margin: 2px 0 0; font-size: 12px; color: var(--widget-ink-soft); }
+.widget-amen { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 14px 0 12px; border: 1px solid #e3d8cc; border-radius: 18px; background: var(--widget-bubble); font-size: 13px; }
+.widget-amen .pray { width: 20px; height: 20px; stroke: #8a3f2f; }
 
 /* 등록한 설교 */
 .history { margin: 0; padding: 0; list-style: none; }
 
+.history { display: flex; flex-direction: column; gap: 8px; }
 .history a {
     display: flex;
     flex-direction: column;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
     color: var(--ink);
     text-decoration: none;
 }
@@ -368,7 +381,7 @@ blockquote::after { content: "”"; color: var(--accent); }
 .empty p { margin: 16px 0 24px; color: var(--ink-soft); }
 
 /* 등록 폼 */
-.page-title { margin: 0 0 8px; font-family: var(--serif); font-size: 26px; }
+.page-title { margin: 0 0 8px; font-size: 24px; }
 .lead { margin: 0 0 24px; color: var(--ink-soft); }
 
 .register fieldset {
@@ -446,7 +459,7 @@ blockquote::after { content: "”"; color: var(--accent); }
 
 /* 교회 채널 */
 .channel-card { text-align: left; }
-.channel-name { margin: 0 0 8px; font-family: var(--serif); font-size: 22px; }
+.channel-name { margin: 0 0 8px; font-size: 22px; }
 .row-buttons { display: flex; gap: 8px; margin-top: 16px; }
 .button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
 .register .text-input {
@@ -497,9 +510,10 @@ html { scrollbar-color: var(--line) transparent; }
     font: inherit;
     font-size: 15px;
 }
-.amen-button svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2; }
+.pray { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .amen-button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
-.amen-button[aria-pressed="true"] svg { fill: var(--accent); }
+.amen-button[aria-pressed="true"] .pray { fill: var(--accent); }
+.amen-button[aria-pressed="true"] .pray-line { fill: none; stroke: var(--accent-soft); stroke-width: 1.1; }
 .amen-count { margin: 0; font-size: 14px; color: var(--ink-soft); }
 
 /* 앱(WebView) 안에서는 관리자 기능과 앱 설치 안내를 감춘다 */
@@ -585,17 +599,46 @@ html { scrollbar-color: var(--line) transparent; }
    옛 앱(0.4)에 "오늘의 말씀 카드 보내기" 버튼이 보이던 문제(원스토어 검증 지적)를 막는다 */
 [hidden] { display: none !important; }
 
+/* 기간별 테마 (Theme.java). 절기 주간은 그 주 카드의 색으로 바뀌고, 평상 주간은 기본 색 그대로.
+   값은 시안에서 글자 대비 4.5:1 이상을 확인한 색표 */
+.theme-advent{--paper:#F6F3F8;--surface:#FFFFFF;--ink:#25212A;--ink-soft:#5E5866;--line:#E3DDE9;--accent:#5B3F7A;--accent-soft:#E7DEF0;--today:#E7DEF0;--wall:#6A5C7E;}
+.theme-christmas{--paper:#F3F5F8;--surface:#FFFFFF;--ink:#21252D;--ink-soft:#58606D;--line:#DCE2EA;--accent:#9A2F35;--accent-soft:#DCE4EF;--today:#DCE4EF;--wall:#4E5E7A;}
+.theme-lent{--paper:#F4F2F3;--surface:#FFFFFF;--ink:#262325;--ink-soft:#5F595D;--line:#E4DFE2;--accent:#5E4B5C;--accent-soft:#E6E0E3;--today:#E6E0E3;--wall:#6B6168;}
+.theme-easter{--paper:#FBFAF3;--surface:#FFFFFF;--ink:#25241C;--ink-soft:#5E5B4A;--line:#E9E5D2;--accent:#715D0E;--accent-soft:#F3ECCB;--today:#F3ECCB;--wall:#6F6A44;}
+.theme-pentecost{--paper:#FBF4F1;--surface:#FFFFFF;--ink:#29211F;--ink-soft:#665752;--line:#EEE0DA;--accent:#9E3627;--accent-soft:#F6DDD4;--today:#F6DDD4;--wall:#7E5A50;}
+.theme-thanks{--paper:#FBF6EE;--surface:#FFFFFF;--ink:#28221B;--ink-soft:#63584A;--line:#EBDFCD;--accent:#844A12;--accent-soft:#F2E1C6;--today:#F2E1C6;--wall:#7A6244;}
+@media (prefers-color-scheme: dark) {
+    .theme-advent{--paper:#221E27;--surface:#312B38;--ink:#F1EEF4;--ink-soft:#B5ADBE;--line:#312B38;--accent:#C7AEE3;--accent-soft:#352D40;--today:#352D40;--wall:#3E3550;}
+    .theme-christmas{--paper:#1C2230;--surface:#2A3245;--ink:#EEF1F6;--ink-soft:#ABB4C3;--line:#2A3245;--accent:#F2A3A7;--accent-soft:#2C3650;--today:#2C3650;--wall:#2E3850;}
+    .theme-lent{--paper:#211F21;--surface:#302C30;--ink:#F0EDEF;--ink-soft:#B3ABB0;--line:#302C30;--accent:#CDB8CB;--accent-soft:#343034;--today:#343034;--wall:#3E383C;}
+    .theme-easter{--paper:#23221B;--surface:#33312A;--ink:#F3F1E8;--ink-soft:#B8B4A2;--line:#33312A;--accent:#E8D27A;--accent-soft:#3B3826;--today:#3B3826;--wall:#45412C;}
+    .theme-pentecost{--paper:#271D1B;--surface:#382A27;--ink:#F5EEEC;--ink-soft:#BDAEA9;--line:#382A27;--accent:#F2A291;--accent-soft:#432C27;--today:#432C27;--wall:#4A332D;}
+    .theme-thanks{--paper:#262019;--surface:#362D22;--ink:#F4EEE6;--ink-soft:#BBAE9E;--line:#362D22;--accent:#EAB073;--accent-soft:#3E3222;--today:#3E3222;--wall:#47392A;}
+}
+
+/* 오늘 탭 맨 위 테마 그림 띠 */
+.theme-band { position: relative; display: flex; justify-content: center; align-items: center; height: 112px; margin: 0 0 12px; border-radius: 16px; background: var(--today); }
+.theme-band img { height: 92px; width: auto; }
+.theme-chip { position: absolute; left: 12px; top: 10px; padding: 1px 10px; border-radius: 999px; background: var(--surface); color: var(--accent); font-size: 12px; font-weight: 700; }
+
+/* 지난 말씀: 주마다 그 주 테마 그림 */
+.history a { flex-direction: row; align-items: center; gap: 12px; }
+.history-thumb { flex: none; width: 52px; height: 52px; padding: 4px; border-radius: 12px; background: var(--today); object-fit: contain; }
+.history-text { display: flex; flex-direction: column; min-width: 0; }
+
 /* 우리 교회 주소 입력·승인 상태 화면 (앱 0.6, /start · /c/{id}) */
 :root { --field-line: #cbbcaa; --placeholder: #857a6e; }
 @media (prefers-color-scheme: dark) { :root { --field-line: #5c5249; --placeholder: #8f8478; } }
 
 .onboard { display: flex; flex-direction: column; min-height: 100svh; padding-top: 40px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
-.onboard-hero { text-align: center; }
-.onboard-art { display: block; width: 148px; height: auto; margin: 0 auto 20px; }
+.onboard-hero { text-align: left; }
+/* 그림은 오늘 탭 테마 띠와 같은 둥근 띠 안에 */
+.onboard-art { display: block; width: 100%; height: 132px; margin: 0 0 20px; padding: 8px; border-radius: 16px; background: var(--today); object-fit: contain; }
 .onboard-art.is-muted { filter: grayscale(1); opacity: 0.6; }
 .onboard-eyebrow { margin: 0 0 6px; color: var(--accent); font-weight: 700; font-size: 15px; }
-.onboard-title { margin: 0; font-family: var(--serif); font-size: clamp(24px, 6.6vw, 30px); font-weight: 700; line-height: 1.4; }
-.onboard-lead { max-width: 22em; margin: 12px auto 0; color: var(--ink-soft); }
+.onboard-title { margin: 0; font-size: clamp(23px, 6.2vw, 28px); font-weight: 700; line-height: 1.4; }
+.onboard-lead { max-width: 22em; margin: 12px 0 0; color: var(--ink-soft); }
+.status-steps { display: flex; margin: 28px 0 0; }
 .onboard-form { margin-top: 32px; }
 
 .field-label { display: block; margin: 0 0 8px; font-size: 15px; font-weight: 700; }
@@ -630,3 +673,49 @@ html { scrollbar-color: var(--line) transparent; }
 .flow .icon { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--accent-soft); fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .nowrap { white-space: nowrap; }
 .onboard.is-centered { justify-content: center; padding-top: 24px; }
+
+/* 위젯 크기 칩과 크기별 미리보기 (작은 2x2 · 가로 4x2 · 큰 4x4). 구성은 안드로이드 widget_rema_*.xml, iOS small/medium/large와 같다 */
+.chips { display: flex; gap: 8px; margin: 0 0 12px; }
+.chip { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-soft); font: 500 14px var(--sans); cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--paper); font-weight: 700; }
+.widget { display: flex; flex-direction: column; }
+.widget-foot { margin-top: auto; }
+.widget .widget-day { margin: 0 0 4px; color: var(--accent); font-size: 11px; font-weight: 700; }
+.widget:not(.is-small) .widget-day, .widget:not(.is-large) .widget-art, .widget.is-small [data-hide="small"] { display: none; }
+.widget:not(.is-large) .widget-bubble::after { display: none; }
+.widget.is-wide { min-height: 132px; padding: 14px; }
+.widget.is-wide .widget-bubble { width: 100%; max-width: none; margin: 0 0 8px; border-radius: 14px; }
+.widget.is-wide .widget-key { font-size: 16px; }
+.widget.is-small { width: 160px; height: 160px; padding: 14px; }
+.widget.is-small .widget-bubble { flex: 1; width: auto; max-width: none; margin: 0; padding: 0; background: none; font-size: 13px; font-weight: 700; text-align: left; }
+.widget.is-small .widget-bubble span { -webkit-line-clamp: 5; }
+.widget.is-small .widget-ref { font-size: 11px; }
+.widget.is-small .widget-amen { height: 20px; padding: 0; border: 0; background: none; }
+.widget.is-small .widget-amen b { display: none; }
+.widget.is-large .widget-foot { flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+@media (prefers-color-scheme: dark) {
+    .widget-amen { border-color: #4a4038; }
+    .widget-amen .pray { stroke: #e3a58e; }
+}
+.widget-preview .widget.is-small { align-self: center; }
+
+/* 빈 화면: 아이콘 · 굵은 한 줄 · 옅은 두 줄 · 진행 단계 */
+.empty-icon { width: 52px; height: 52px; padding: 12px; border-radius: 50%; background: var(--accent-soft); fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.empty .empty-title { margin: 16px 0 0; font-size: 20px; line-height: 1.4; }
+.empty .empty-lead { margin: 8px 0 0; font-size: 14px; }
+.empty .empty-steps { display: block; width: fit-content; margin: 20px auto 24px; text-align: left; }
+
+/* 주소 입력 화면: 예시 카드와 '이렇게 받아요' 세 줄 */
+.sample { position: relative; margin-top: 28px; }
+.sample-tag { position: absolute; z-index: 1; right: 12px; top: -10px; padding: 1px 10px; border-radius: 999px; background: var(--accent); color: var(--paper); font-size: 12px; font-weight: 700; }
+.sample .theme-band { margin: 0; border-radius: 16px 16px 0 0; }
+.sample .word { padding: 20px 20px 18px; border-top: 0; border-radius: 0 0 16px 16px; }
+.sample .key-sentence { font-size: clamp(19px, 5.4vw, 22px); }
+.sample .verse { margin: 12px 0 0; font-family: var(--serif); font-size: 15px; line-height: 1.7; color: var(--ink-soft); }
+.how { margin: 24px 0 0; padding: 0; list-style: none; }
+.how li { display: flex; gap: 14px; align-items: flex-start; }
+.how li + li { margin-top: 16px; }
+.how .icon { flex: none; width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--accent-soft); fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.how p { margin: 0; }
+.how b { display: block; font-size: 15px; }
+.how span { display: block; color: var(--ink-soft); font-size: 14px; line-height: 1.5; }

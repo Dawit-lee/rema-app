@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 마미톡 위젯처럼: 둥근 반투명 카드, 위쪽 가운데 말풍선, 가운데 일러스트, 아래 제목·부제와 하트 -->
+<!-- 마미톡 위젯처럼: 둥근 카드에 말풍선, 일러스트, 제목·부제, 기도손 아멘 버튼을 모두 가운데로 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -46,79 +46,65 @@
             android:scaleType="fitCenter"
             android:src="@drawable/illustration" />
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:gravity="bottom"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="2"
+            android:lineBreakWordStyle="phrase"
+            android:text="이번 주 말씀"
+            android:textColor="@color/rema_ink"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="본문 · 요일"
+            android:textColor="@color/rema_ink_soft"
+            android:textSize="12sp" />
+
+        <!-- 아멘 버튼: 기도손 + 아멘(오늘 우리 교회 아멘 수). 배경을 바꾸면 padding이 지워져 안쪽 칸의 margin으로 띄운다 -->
+        <LinearLayout
+            android:id="@+id/amen"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="-5dp"
+            android:background="@drawable/amen_off"
+            android:contentDescription="오늘 아멘"
+            android:gravity="center"
             android:orientation="horizontal">
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="2"
-                    android:lineBreakWordStyle="phrase"
-                    android:fontFamily="serif"
-                    android:text="이번 주 말씀"
-                    android:textColor="@color/rema_ink"
-                    android:textSize="19sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/subtitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:maxLines="1"
-                    android:ellipsize="end"
-                    android:text="본문 · 요일"
-                    android:textColor="@color/rema_ink_soft"
-                    android:textSize="12sp" />
-
-                <TextView
-                    android:id="@+id/verse"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="serif"
-                    android:lineBreakWordStyle="phrase"
-                    android:maxLines="2"
-                    android:text="본문 말씀"
-                    android:textColor="@color/rema_ink_soft"
-                    android:textSize="13sp" />
-
-                <!-- 오늘 우리 교회 아멘 수. 큰 위젯만 문장으로 -->
-                <TextView
-                    android:id="@+id/amens"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:importantForAccessibility="no"
-                    android:textColor="@color/heart_on"
-                    android:textSize="12sp"
-                    android:visibility="gone" />
-            </LinearLayout>
-
             <ImageView
-                android:id="@+id/heart"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginEnd="-8dp"
-                android:layout_marginBottom="-8dp"
-                android:contentDescription="오늘 아멘"
-                android:padding="12dp"
-                android:src="@drawable/ic_heart_outline" />
+                android:id="@+id/amen_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="12dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_pray_outline" />
+
+            <TextView
+                android:id="@+id/amens"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="14dp"
+                android:importantForAccessibility="no"
+                android:maxLines="1"
+                android:text="아멘"
+                android:textColor="@color/rema_ink"
+                android:textSize="13sp"
+                android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

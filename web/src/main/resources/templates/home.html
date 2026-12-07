@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments :: head('레마')}"></head>
-<body>
+<body th:classappend="${theme.season()} ? 'theme-' + ${theme.key()}">
 <main class="page">
     <header th:replace="~{fragments :: header}"></header>
     <p class="date" data-today-label data-tab="today"></p>
@@ -18,7 +18,12 @@
 
         <!-- data-tab: 0.5 이상 앱에서는 하단 탭(오늘·지난 말씀·설정)별로 나눠 보인다. 브라우저에서는 한 화면에 모두 보인다 -->
         <div data-tab="today">
-            <div th:replace="~{fragments :: card(${current})}"></div>
+            <!-- 그 주 테마 그림 띠. 절기면 이름을 붙인다 (Theme.java) -->
+            <div class="theme-band">
+                <img th:src="@{/themes/{k}.svg(k=${theme.key()})}" alt="" width="120" height="86">
+                <span class="theme-chip" th:if="${theme.season()}" th:text="${theme.label()}">대림</span>
+            </div>
+            <div th:replace="~{fragments :: card(${current}, true)}"></div>
 
             <!-- 0.5 이상 레마 앱에서만 보인다 (RemaApp.shareToday) -->
             <button class="button wide ghost" type="button" data-share-card hidden>오늘의 말씀 카드 보내기</button>
@@ -35,11 +40,18 @@
             <p class="hint" data-reminder-status></p>
         </section>
 
-        <section class="block" id="widget" data-tab="settings">
+        <section class="block" id="widget" data-tab="settings" data-widget>
             <h2>위젯 미리보기</h2>
+            <div class="chips" role="group" aria-label="위젯 크기">
+                <button class="chip" type="button" data-size="small" aria-pressed="false">작은</button>
+                <button class="chip" type="button" data-size="wide" aria-pressed="true">가로</button>
+                <button class="chip" type="button" data-size="large" aria-pressed="false">큰</button>
+            </div>
             <div class="widget-preview" th:with="card=${current.card()},
                     ref=${card.scriptureReferences().isEmpty()} ? '' : ${card.scriptureReferences()[0]} + ' · '">
-                <div class="widget">
+                <!-- 크기별 모양은 안드로이드 widget_rema_small/wide/rema.xml, iOS small/medium/large와 같은 구성 -->
+                <div class="widget is-wide" data-widget-box>
+                    <p class="widget-day">오늘 묵상</p>
                     <p class="widget-bubble">
                         <span th:each="m, it : ${card.dailyMeditations()}" th:data-day="${it.index}" th:text="${m.confession()}" hidden>오늘의 고백</span>
                         <span data-day="-1" hidden>오늘은 주일이에요. 새 말씀을 기다려요!</span>
@@ -47,28 +59,36 @@
                     <img class="widget-art" th:src="@{/illustration.svg}" alt="">
                     <div class="widget-foot">
                         <div>
-                            <p class="widget-key" th:text="${card.keySentence()}">핵심 문장</p>
+                            <p class="widget-key" data-hide="small" th:text="${card.keySentence()}">핵심 문장</p>
                             <p class="widget-ref">
                                 <span th:each="m, it : ${card.dailyMeditations()}" th:data-day="${it.index}" th:text="${ref} + ${m.day()} + '요일 묵상'" hidden>구절 · 요일</span>
                                 <span data-day="-1" th:text="${ref} + '지난 한 주의 말씀'" hidden>구절 · 지난 한 주</span>
                             </p>
-                            <p class="widget-verse" th:unless="${#strings.isEmpty(card.keyVerse())}" th:text="${card.keyVerse()}">본문 말씀</p>
                         </div>
-                        <svg class="widget-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5,3c-1.74,0 -3.41,0.81 -4.5,2.09C10.91,3.81 9.24,3 7.5,3 4.42,3 2,5.42 2,8.5c0,3.78 3.4,6.86 8.55,11.54L12,21.35l1.45,-1.32C18.6,15.36 22,12.28 22,8.5 22,5.42 19.58,3 16.5,3zM12.1,18.55l-0.1,0.1 -0.1,-0.1C7.14,14.24 4,11.39 4,8.5 4,6.5 5.5,5 7.5,5c1.54,0 3.04,0.99 3.57,2.36h1.87C13.46,5.99 14.96,5 16.5,5c2,0 3.5,1.5 3.5,3.5 0,2.89 -3.14,5.74 -7.9,10.05z"/></svg>
+                        <span class="widget-amen"><svg th:replace="~{fragments :: pray}"></svg><b>아멘</b></span>
                     </div>
                 </div>
             </div>
             <p class="hint" data-outside-app>안드로이드 앱을 설치하면 홈 화면에 이 모습의 위젯을 놓을 수 있어요. <a th:href="@{/app}">앱 설치하기</a></p>
-            <button class="button wide" type="button" data-pin-widget hidden>홈 화면에 위젯 추가</button>
+            <button class="button wide" type="button" data-pin-widget hidden>위젯 추가</button>
             <p class="hint" data-pin-done hidden>홈 화면에 레마 위젯이 있어요. 매일 자정이 지나면 그날의 묵상으로 바뀌어요.</p>
         </section>
 
     </th:block>
 
-    <section class="empty" th:if="${current == null}" data-tab="today">
-        <img class="onboard-art" th:src="@{/illustration.svg}" alt="" width="160" height="120">
-        <h1 class="key-sentence">아직 이번 주 말씀이 없어요</h1>
-        <p>교회 유튜브에 주일 설교가 올라오면<br>한 주 동안 붙들 말씀 카드를 만들어 드려요.</p>
+    <!-- 카드가 아직 없을 때: 아이콘 · 굵은 한 줄 · 옅은 두 줄, 그리고 서버가 아는 진행 단계만 표시 (처리 중인 설교가 있을 때만 '카드 만드는 중') -->
+    <section class="empty" th:if="${current == null}" data-tab="today"
+             th:with="making=${!sermons.?[status().name() != 'DONE' and status().name() != 'FAILED'].isEmpty()}">
+        <svg class="empty-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>
+        <h1 class="empty-title" th:text="${making} ? '말씀 카드를 만들고 있어요' : '아직 이번 주 말씀이 없어요'">아직 이번 주 말씀이 없어요</h1>
+        <p class="empty-lead" th:if="${!making}">주일 설교가 올라오면 카드가 만들어져요.<br>만들어지면 여기에서 볼 수 있어요.</p>
+        <p class="empty-lead" th:if="${making}">조금만 기다려 주세요.<br>다 만들어지면 여기에서 볼 수 있어요.</p>
+        <ol class="steps empty-steps" aria-label="진행 상황">
+            <li class="done" th:if="${church != null}">교회 채널 확인</li>
+            <li th:classappend="${making} ? 'done' : 'current'">주일 설교 찾기</li>
+            <li th:classappend="${making} ? 'current'">말씀 카드 만들기</li>
+            <li>홈에 올라옴</li>
+        </ol>
         <a class="button" th:href="@{/new}" data-admin>말씀 등록하기</a>
     </section>
 
@@ -77,14 +97,20 @@
     <section class="block" th:unless="${sermons.isEmpty()}" data-tab="past">
         <h2>지난 말씀</h2>
         <ul class="history">
-            <li th:each="s : ${sermons}" th:data-admin="${s.status().name() != 'DONE'} ? 'admin'">
+            <li th:each="s : ${sermons}" th:data-admin="${s.status().name() != 'DONE'} ? 'admin'"
+                th:with="t=${themes.get(s.id())}" th:classappend="${t.season()} ? 'theme-' + ${t.key()}">
                 <a th:href="@{/sermons/{id}(id=${s.id()})}">
+                    <img class="history-thumb" th:src="@{/themes/{k}.svg(k=${t.key()})}" alt="" width="52" height="52">
+                    <span class="history-text">
                     <span class="history-title"
                           th:text="${s.card() != null} ? ${s.card().sermonTitle()} : ${s.source()}">제목</span>
                     <span class="history-meta">
                         <span th:text="${#strings.substring(s.createdAt(), 0, 10)}">2026-10-26</span>
-                        · <span th:classappend="${s.status().name() == 'FAILED'} ? 'failed'"
-                                th:text="${s.status().label()}">완료</span>
+                        <!-- 완료는 성도에게 필요 없는 정보라 처리 중·실패(관리자에게만 보이는 줄)일 때만 적는다 -->
+                        <th:block th:if="${s.status().name() != 'DONE'}">· <span th:classappend="${s.status().name() == 'FAILED'} ? 'failed'"
+                                th:text="${s.status().label()}">처리 중</span></th:block>
+                        <th:block th:if="${t.season()}" th:text="'· ' + ${t.label()}">· 대림</th:block>
+                    </span>
                     </span>
                 </a>
             </li>
@@ -118,6 +144,18 @@
 </main>
 <script th:replace="~{fragments :: today-script}"></script>
 <script>
+    // 위젯 크기 칩: 고른 크기의 모양으로 미리보기를 바꾼다
+    (function () {
+        var box = document.querySelector('[data-widget-box]');
+        if (!box) return;
+        var chips = Array.prototype.slice.call(document.querySelectorAll('[data-widget] [data-size]'));
+        chips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+                box.className = 'widget is-' + chip.getAttribute('data-size');
+            });
+        });
+    })();
     // 레마 안드로이드 앱(WebView)에서만 window.RemaApp이 있다.
     (function () {
         var app = window.RemaApp;
@@ -167,11 +205,11 @@
                 if (app.reminderTime() && input.value) { app.setReminder(input.value); show(); }
             });
             window.remaReminderChanged = function (granted) {
-                show(granted ? '' : '알림이 허용되지 않았어요. 폰 설정 → 애플리케이션 → 레마 → 알림에서 켜 주세요.');
+                show(granted ? '' : '알림이 허용되지 않았어요. 폰 설정에서 레마 알림을 켜 주세요.');
             };
         }
 
-        // 오늘 우리 교회 아멘 수 (0.7 이상 앱). 숫자를 못 받아도(오프라인) 하트는 그대로 동작한다
+        // 오늘 우리 교회 아멘 수 (0.7 이상 앱). 숫자를 못 받아도(오프라인) 기도손은 그대로 동작한다
         var amen = document.querySelector('[data-amen]');
         if (amen && typeof app.toggleAmen === 'function') {
             var amenButton = amen.querySelector('[data-amen-toggle]');

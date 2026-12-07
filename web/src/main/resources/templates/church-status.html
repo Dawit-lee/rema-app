@@ -21,6 +21,12 @@
     <a class="button wide" th:if="${rejected}" th:href="@{/start}">다른 교회 주소 넣기</a>
 
     <th:block th:unless="${rejected}">
+        <!-- 어디까지 왔는지 위에서 아래로 -->
+        <ol class="steps status-steps" aria-label="진행 상황">
+            <li class="done">교회 주소 받음</li>
+            <li class="current">교회 공식 채널 확인</li>
+            <li>열리면 바로 이번 주 말씀이 보여요</li>
+        </ol>
         <ul class="flow" aria-label="열리면 이렇게 받아요">
             <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15h8M8 11h5"/></svg>홈 화면 위젯</li>
             <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15L6 16zM10 20a2 2 0 0 0 4 0"/></svg>아침 알림</li>

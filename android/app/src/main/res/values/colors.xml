@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="rema_accent">#7A3B2E</color>
-    <color name="rema_paper">#F6F1E8</color>
-    <color name="rema_ink">#2A2520</color>
-    <color name="rema_ink_soft">#6F6862</color>
-    <color name="widget_card">#F0F6F9FA</color>
+    <color name="rema_accent">#8A3F2F</color>
+    <color name="rema_paper">#F7F2EA</color>
+    <color name="rema_ink">#26221E</color>
+    <color name="rema_ink_soft">#625950</color>
+    <color name="widget_card">#F7F2EA</color>
+    <!-- 공유 이미지·미리보기의 위젯 뒤 바탕 -->
+    <color name="widget_wall">#6E6258</color>
     <color name="bubble">#FFFFFFFF</color>
-    <color name="heart_off">#8E999E</color>
-    <color name="heart_on">#D45D6C</color>
-    <color name="illus_bg">#DCEBEE</color>
+    <color name="amen_line">#E3D8CC</color>
+    <color name="illus_bg">#EFE3D6</color>
     <color name="illus_light">#FFF4D6</color>
     <color name="illus_page">#FFFFFF</color>
     <color name="illus_page_line">#C9B8A6</color>

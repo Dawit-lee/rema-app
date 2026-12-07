@@ -45,18 +45,18 @@ final class CardShare {
         activity.startActivity(Intent.createChooser(send, "말씀 카드 보내기"));
     }
 
-    /** 위젯 큰 화면(하트 제외)을 배경 위에 얹고 아래에 레마 표시를 붙인다. */
+    /** 위젯 큰 화면(아멘 버튼 제외)을 배경 위에 얹고 아래에 레마 표시를 붙인다. */
     private static Bitmap render(Activity activity) {
         float dp = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 1, activity.getResources().getDisplayMetrics());
         int pad = Math.round(24 * dp);
 
         LinearLayout page = new LinearLayout(activity);
         page.setOrientation(LinearLayout.VERTICAL);
-        page.setBackgroundColor(0xFF7F9AA3);
+        page.setBackgroundColor(activity.getColor(R.color.widget_wall));
         page.setPadding(pad, pad, pad, Math.round(16 * dp));
 
         RemoteViews widget = RemaWidget.build(activity, R.layout.widget_rema);
-        widget.setViewVisibility(R.id.heart, View.GONE);
+        widget.setViewVisibility(R.id.amen, View.GONE);
         FrameLayout holder = new FrameLayout(activity);
         holder.addView(widget.apply(activity, holder));
         page.addView(holder, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Math.round(320 * dp)));

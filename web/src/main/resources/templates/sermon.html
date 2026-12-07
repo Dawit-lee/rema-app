@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments :: head(${sermon.card() != null} ? ${sermon.card().sermonTitle()} + ' · 레마' : '처리 중 · 레마')}"></head>
-<body>
+<body th:classappend="${theme.season()} ? 'theme-' + ${theme.key()}">
 <!-- 처리 중에는 3초마다 새로고침해서 진행 상황을 보여준다 -->
 <meta th:if="${sermon.status().inProgress()}" http-equiv="refresh" content="3">
 <main class="page">
@@ -27,8 +27,8 @@
     </section>
 
     <th:block th:if="${sermon.status().name() == 'DONE'}">
-        <p class="date" th:text="${sermon.source()}">출처</p>
-        <div th:replace="~{fragments :: card(${sermon})}"></div>
+        <p class="date" th:text="${#strings.substring(sermon.createdAt(), 0, 10)} + ' 주일 설교'">2026-11-29 주일 설교</p>
+        <div th:replace="~{fragments :: card(${sermon}, false)}"></div>
         <a class="button wide" th:href="@{/}">홈에서 이번 주 말씀 보기</a>
         <form data-admin th:action="@{/sermons/{id}/regenerate(id=${sermon.id()})}" method="post">
             <button class="button wide ghost" type="submit">저장된 원문으로 카드 다시 만들기</button>

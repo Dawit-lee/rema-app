@@ -20,7 +20,7 @@ class ChurchQrTest {
     static Church church(Church.Status status) {
         Church c = new Church();
         c.id = "UCaaaaaaaaaaaaaaaaaaaaaa";
-        c.name = "하늘빛 <감리>교회";
+        c.name = "다른 <감리>교회";
         c.status = status;
         return c;
     }
@@ -38,7 +38,7 @@ class ChurchQrTest {
         String svg = controller(c).qr(c.id);
 
         assertTrue(svg.startsWith("<svg"));
-        assertTrue(svg.contains("하늘빛 &lt;감리&gt;교회"), "교회 이름은 이스케이프해 넣는다");
+        assertTrue(svg.contains("다른 &lt;감리&gt;교회"), "교회 이름은 이스케이프해 넣는다");
         assertTrue(svg.contains("QR을 찍으면 우리 교회 이번 주 말씀"));
         assertEquals("https://rema.sarl/c/UCaaaaaaaaaaaaaaaaaaaaaa", decode(ChurchQr.matrix(ChurchQr.url(c))));
     }

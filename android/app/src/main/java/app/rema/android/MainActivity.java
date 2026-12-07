@@ -5,7 +5,9 @@ import android.Manifest;
 import android.appwidget.AppWidgetManager;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -81,6 +83,21 @@ public class MainActivity extends Activity {
             @Override
             public void onPageCommitVisible(WebView view, String url) {
                 loading.setVisibility(View.GONE);
+            }
+
+            // mailto:·tel: 같은 주소는 WebView가 못 열어 「인터넷에 연결되지 않았어요」가 떴다. 메일 앱 등으로 넘긴다
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                String scheme = request.getUrl().getScheme();
+                if ("http".equals(scheme) || "https".equals(scheme)) {
+                    return false;
+                }
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, request.getUrl()));
+                } catch (ActivityNotFoundException e) {
+                    android.widget.Toast.makeText(MainActivity.this, "이 주소를 열 앱이 없어요.", android.widget.Toast.LENGTH_SHORT).show();
+                }
+                return true;
             }
 
             @Override
@@ -218,7 +235,7 @@ public class MainActivity extends Activity {
             return store.amenToday();
         }
 
-        /** 위젯 하트와 같은 오늘 아멘을 켜거나 끄고 새 상태를 돌려준다. 서버에는 숫자만 올린다(오프라인이면 다음에) */
+        /** 위젯 기도손과 같은 오늘 아멘을 켜거나 끄고 새 상태를 돌려준다. 서버에는 숫자만 올린다(오프라인이면 다음에) */
         @JavascriptInterface
         public boolean toggleAmen() {
             boolean amen = store.toggleAmen();

@@ -10,6 +10,7 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.util.Map;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -34,7 +35,38 @@ final class WordStore {
     static final String DEFAULT_CHURCH = "default";
 
     /** 위젯 한 장에 필요한 오늘의 내용. bubble은 오늘의 고백 */
-    record Today(String bubble, String keySentence, String subtitle, String verse, boolean amen) {}
+    /** dayLabel: "월요일 묵상"·"주일", shortReference: 작은 위젯용 줄임 장절("벧전 3:16-22") */
+    record Today(String bubble, String keySentence, String subtitle, String dayLabel, String shortReference, boolean amen) {}
+
+    /** 성경 66권 줄임 이름. 작은 위젯에서 장절 숫자가 잘리지 않게 */
+    private static final Map<String, String> SHORT_BOOKS = Map.ofEntries(
+            Map.entry("창세기", "창"), Map.entry("출애굽기", "출"), Map.entry("레위기", "레"), Map.entry("민수기", "민"),
+            Map.entry("신명기", "신"), Map.entry("여호수아", "수"), Map.entry("사사기", "삿"), Map.entry("룻기", "룻"),
+            Map.entry("사무엘상", "삼상"), Map.entry("사무엘하", "삼하"), Map.entry("열왕기상", "왕상"), Map.entry("열왕기하", "왕하"),
+            Map.entry("역대상", "대상"), Map.entry("역대하", "대하"), Map.entry("에스라", "스"), Map.entry("느헤미야", "느"),
+            Map.entry("에스더", "에"), Map.entry("욥기", "욥"), Map.entry("시편", "시"), Map.entry("잠언", "잠"),
+            Map.entry("전도서", "전"), Map.entry("아가", "아"), Map.entry("이사야", "사"), Map.entry("예레미야", "렘"),
+            Map.entry("예레미야애가", "애"), Map.entry("에스겔", "겔"), Map.entry("다니엘", "단"), Map.entry("호세아", "호"),
+            Map.entry("요엘", "욜"), Map.entry("아모스", "암"), Map.entry("오바댜", "옵"), Map.entry("요나", "욘"),
+            Map.entry("미가", "미"), Map.entry("나훔", "나"), Map.entry("하박국", "합"), Map.entry("스바냐", "습"),
+            Map.entry("학개", "학"), Map.entry("스가랴", "슥"), Map.entry("말라기", "말"),
+            Map.entry("마태복음", "마"), Map.entry("마가복음", "막"), Map.entry("누가복음", "눅"), Map.entry("요한복음", "요"),
+            Map.entry("사도행전", "행"), Map.entry("로마서", "롬"), Map.entry("고린도전서", "고전"), Map.entry("고린도후서", "고후"),
+            Map.entry("갈라디아서", "갈"), Map.entry("에베소서", "엡"), Map.entry("빌립보서", "빌"), Map.entry("골로새서", "골"),
+            Map.entry("데살로니가전서", "살전"), Map.entry("데살로니가후서", "살후"), Map.entry("디모데전서", "딤전"),
+            Map.entry("디모데후서", "딤후"), Map.entry("디도서", "딛"), Map.entry("빌레몬서", "몬"), Map.entry("히브리서", "히"),
+            Map.entry("야고보서", "약"), Map.entry("베드로전서", "벧전"), Map.entry("베드로후서", "벧후"), Map.entry("요한일서", "요일"),
+            Map.entry("요한이서", "요이"), Map.entry("요한삼서", "요삼"), Map.entry("유다서", "유"), Map.entry("요한계시록", "계"));
+
+    /** "베드로전서 3:16-22" → "벧전 3:16-22". 모르는 책 이름이면 그대로 */
+    static String shortReference(String reference) {
+        int space = reference.lastIndexOf(' ');
+        if (space < 0) {
+            return reference;
+        }
+        String book = SHORT_BOOKS.get(reference.substring(0, space));
+        return book == null ? reference : book + reference.substring(space);
+    }
 
     private final SharedPreferences prefs;
 
@@ -231,11 +263,11 @@ final class WordStore {
             String reference = refs.length() > 0 ? refs.getString(0) : "";
             DayOfWeek day = LocalDate.now().getDayOfWeek();
             boolean amen = prefs.getBoolean(todayKey(), false);
-            String verse = card.optString("keyVerse", "");
+            String shortRef = shortReference(reference);
 
             if (day == DayOfWeek.SUNDAY) {
                 return new Today("오늘은 주일이에요. 새 말씀을 기다려요!", card.getString("keySentence"),
-                        withReference(reference, "지난 한 주의 말씀"), verse, amen);
+                        withReference(reference, "지난 한 주의 말씀"), "주일", shortRef, amen);
             }
             JSONArray meditations = card.getJSONArray("dailyMeditations");
             int index = Math.min(day.getValue() - 1, meditations.length() - 1);
@@ -243,7 +275,7 @@ final class WordStore {
             // 예전 카드는 질문형(question), 지금은 확정형 고백(confession)
             String confession = today.optString("confession", today.optString("question"));
             return new Today(confession, card.getString("keySentence"),
-                    withReference(reference, today.getString("day") + "요일 묵상"), verse, amen);
+                    withReference(reference, today.getString("day") + "요일 묵상"), today.getString("day") + "요일 묵상", shortRef, amen);
         } catch (JSONException e) {
             return null;
         }

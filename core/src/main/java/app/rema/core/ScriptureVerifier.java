@@ -25,6 +25,8 @@ public final class ScriptureVerifier {
         List<String> notes = new ArrayList<>(card.uncertainPoints());
         List<String> references = new ArrayList<>();
         String firstText = null;
+        boolean firstIsChapter = false;
+        String firstLabel = null;
 
         for (String raw : card.scriptureReferences()) {
             Optional<BibleReference> parsed = BibleReference.parse(raw);
@@ -43,6 +45,8 @@ public final class ScriptureVerifier {
                 references.add(ref.label());
                 if (firstText == null) {
                     firstText = text;
+                    firstIsChapter = ref.wholeChapter();
+                    firstLabel = ref.label();
                 }
             } catch (Exception e) {
                 references.add(raw);
@@ -52,7 +56,16 @@ public final class ScriptureVerifier {
 
         String quote = card.scriptureQuote();
         String keyVerse = card.keyVerse();
-        if (firstText != null) {
+        if (firstText != null && firstIsChapter) {
+            // 장만 적힌 구절: 장 전체를 인용하거나 1절로 채우지 않고, AI가 고른 말씀이 그 장에 있을 때만 공식 표기로 바꾼다
+            String closest = card.keyVerse() == null || card.keyVerse().isBlank() ? null
+                    : closestPassage(firstText, card.keyVerse());
+            if (closest != null) {
+                keyVerse = closest;
+            } else {
+                notes.add("본문이 장까지만 적혀 있어 짧은 말씀을 공식 본문으로 확인하지 못했습니다: " + firstLabel);
+            }
+        } else if (firstText != null) {
             quote = firstText;
             keyVerse = keyVerseFrom(card.keyVerse(), firstText);
         }

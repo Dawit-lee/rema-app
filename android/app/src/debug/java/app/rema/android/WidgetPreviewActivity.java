@@ -17,7 +17,7 @@ public class WidgetPreviewActivity extends Activity {
         column.setOrientation(LinearLayout.VERTICAL);
         column.setGravity(Gravity.CENTER_HORIZONTAL);
         ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(0xFF7F9AA3);
+        scroll.setBackgroundColor(getColor(R.color.widget_wall));
         scroll.addView(column);
         setContentView(scroll);
         new Thread(() -> {

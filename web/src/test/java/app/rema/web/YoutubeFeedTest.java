@@ -12,12 +12,21 @@ class YoutubeFeedTest {
     @Test
     void keepsOnlyVideoRows() {
         String output = "WARNING: something\n"
-                + "예시교회\tAAAAAAAAAA1\t[예시교회] 출애굽기 21. 일용할 양식 - 홍길동 목사\n"
+                + "예시교회\tAAAAAAAAAA1\tNA\t[예시교회] 출애굽기 21. 일용할 양식 - 홍길동 목사\n"
                 + "\n"
-                + "예시교회\tBBBBBBBBBB2\t[예시교회] 생수의 강 - 홍길동 목사\n";
+                + "예시교회\tBBBBBBBBBB2\tis_live\t[예시교회] 생수의 강 - 홍길동 목사\n";
         var rows = YoutubeFeed.parse(output);
         assertEquals(2, rows.size());
-        assertArrayEquals(new String[] {"예시교회", "BBBBBBBBBB2", "[예시교회] 생수의 강 - 홍길동 목사"}, rows.get(1));
+        assertArrayEquals(new String[] {"예시교회", "BBBBBBBBBB2", "is_live", "[예시교회] 생수의 강 - 홍길동 목사"}, rows.get(1));
+    }
+
+    @Test
+    void readsChannelUrlFromOembed() throws Exception {
+        assertEquals("https://www.youtube.com/@example-church", YoutubeFeed.authorUrl(
+                "{\"title\":\"[예시교회] 선한 양심을 가지라!\",\"author_name\":\"예시교회\",\"author_url\":\"https://www.youtube.com/@example-church\"}"));
+        org.junit.jupiter.api.Assertions.assertThrows(java.io.IOException.class,
+                () -> YoutubeFeed.authorUrl("{\"author_url\":\"https://evil.example/@x\"}"));
+        org.junit.jupiter.api.Assertions.assertThrows(java.io.IOException.class, () -> YoutubeFeed.authorUrl("{}"));
     }
 
     @Test
